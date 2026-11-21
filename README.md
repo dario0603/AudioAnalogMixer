@@ -3,7 +3,8 @@
 <p align="left">
   <img src="https://img.shields.io/badge/KiCad-PCB%20Design-314CB0?style=flat&logo=kicad&logoColor=white" alt="KiCad"/>
   <img src="https://img.shields.io/badge/LTspice-Simulation-blue?style=flat" alt="LTspice"/>
-  <img src="https://img.shields.io/badge/Status-In%20Progress-yellow?style=flat" alt="Project Status"/>
+  <img src="https://img.shields.io/badge/Status-Done-success?style=flat" alt="Status: Done"/>
+  <img src="https://img.shields.io/badge/Testing-Not%20Tested-lightgrey?style=flat" alt="Not Tested"/>
 </p>
 
 ## Overview
@@ -158,6 +159,8 @@ The PCB development is carried out in KiCad. The modular approach separates the 
 The `4ChannelMixerBoard` project contains the PCB design and schematic for the four-channel mixer board.
 
 The board is intended to provide the central platform for combining the individual audio channels.
+
+![4 Channel Mixer PCB](img/4ChannelMixer%20PCB.png)
 
 ### 2. Single-Channel Microphone/Line Board
 
