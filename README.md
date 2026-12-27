@@ -3,7 +3,7 @@
 <p align="left">
   <img src="https://img.shields.io/badge/KiCad-PCB%20Design-314CB0?style=flat&logo=kicad&logoColor=white" alt="KiCad"/>
   <img src="https://img.shields.io/badge/LTspice-Simulation-blue?style=flat" alt="LTspice"/>
-  <img src="https://img.shields.io/badge/Status-Done-success?style=flat" alt="Status: Done"/>
+  <img src="https://img.shields.io/badge/Status-Rev.%202%20in%20progress-yellow?style=flat" alt="Status: Rev. 2 in progress"/>
   <img src="https://img.shields.io/badge/Testing-Not%20Tested-lightgrey?style=flat" alt="Not Tested"/>
 </p>
 
@@ -54,101 +54,125 @@ This stage combines the signals processed by the input stages (microphone/line p
 
 ### 4. Clipping Indicator
 
-A dedicated clipping-indicator circuit is included in the LTspice project.
-
-The circuit uses an LM393 comparator model to detect signal levels approaching the selected clipping threshold. The output can be used to drive an LED, providing a visual indication of excessive signal amplitude.
+The clipping indicator monitors the equalizer output (`Equ_out`) through a 12 kΩ / 10 kΩ divider. An LM393 window comparator, referenced by two BZX84C5V1 Zener diodes, trips on both the positive and the negative peak. The comparator discharges C23 (470 nF), which drives an MMBTA14 Darlington. The Darlington lights the LED, and the 3.3 MΩ pull-up resistor keeps it on for about 65 ms after the last peak, so even a single clipped cycle is visible.
 
 ![Microphone clipping LED circuit](img/clippingledcircuit.png)
 
-The comparator circuit is simulated separately to allow its operation and threshold behavior to be evaluated independently of the complete mixer.
+The comparator circuit is simulated separately so that its threshold and hold time can be evaluated independently of the complete mixer.
+
+### 5. Power Supply Rail Splitter
+
+When the board is powered from a single supply, Q11 (BCX56) and Q12 (BCX53) work as complementary emitter followers. They create the virtual ground at half the supply voltage, set by the R60/R61 47 kΩ divider. With a dual supply, jumper JP9 ties the virtual ground to the power ground.
 
 ## Simulations
+
+Every simulation exports its traces as LTspice text files (`results/*.txt`). The graphs are generated from those files with [LTspice Universal Plotter](https://github.com/dario0603/LTspiceUniversalPlotter) (`txt_to_graph.py`), which saves them under `results/img` (PNG) and `results/pdf` (PDF).
+
+The Monte Carlo analyses are part of the main schematics. Set `tolR` (and `tolC` for the equalizer) to the component tolerance and enable the `.step param run 1 300 1` line. With the default value 0, the nominal circuit is simulated.
 
 ### 1. Three-Band Equalizer
 
 **Frequency Response Analysis**
 
-The frequency response of the three-band equalizer is analyzed for different control settings, including low-frequency, mid-frequency, and high-frequency attenuation.
+Each band potentiometer is swept from 1 kΩ to 10 kΩ while the other two stay at 10 kΩ.
 
-| Low-frequency cut | Mid-frequency cut | High-frequency cut |
+| Low band | Mid band | High band |
 |:---:|:---:|:---:|
-| ![Low-frequency cut](img/bode_diagram_low_cut.png) | ![Mid-frequency cut](img/bode_diagram_medium_cut.png) | ![High-frequency cut](img/bode_diagram_high_cut.png) |
+| <img src="AudioMixer%20-%20LTSpice/3bEq/results/img/3%20Band%20EQ%20low%20band%20control%20%28Rl%201k-10k%29.png" alt="3 Band EQ low band control (Rl 1k-10k)"/> | <img src="AudioMixer%20-%20LTSpice/3bEq/results/img/3%20Band%20EQ%20mid%20band%20control%20%28Rm%201k-10k%29.png" alt="3 Band EQ mid band control (Rm 1k-10k)"/> | <img src="AudioMixer%20-%20LTSpice/3bEq/results/img/3%20Band%20EQ%20high%20band%20control%20%28Rh%201k-10k%29.png" alt="3 Band EQ high band control (Rh 1k-10k)"/> |
 
 **Flat Frequency Response Analysis**
 
-The overall frequency response is evaluated with all equalizer controls set to their neutral positions.
+The overall frequency response is evaluated with all equalizer controls in their neutral positions.
 
-![Frequency response without any cut frequency](img/bode_diagram.png)
+![3 Band EQ flat response](AudioMixer%20-%20LTSpice/3bEq/results/img/3%20Band%20EQ%20flat%20response.png)
 
 **Monte Carlo Frequency Response Analysis**
 
-A Monte Carlo analysis is performed to evaluate the effect of component tolerances on the equalizer response, considering 1% resistor tolerances (0603 package) and 10% ceramic X7R capacitor tolerances.
+A 300-run Monte Carlo analysis evaluates the effect of component tolerances on the equalizer response. It uses 1% resistor tolerances (0603 package) and 10% ceramic X7R capacitor tolerances. At 1 kHz the gain is 6.5 dB ± 0.4 dB (σ = 0.16 dB). The largest spread is around the low/mid crossover (200–500 Hz).
 
-![Monte Carlo frequency response without any cutoff frequency](img/AudioMixer%20-%203bEq_bode_montecarlo.png)
+![3 Band EQ Monte Carlo (300 runs)](AudioMixer%20-%20LTSpice/3bEq/results/img/3%20Band%20EQ%20Monte%20Carlo%20%28300%20runs%29.png)
 
 ### 2. Microphone/Line Preamplifier
 
 **AC Frequency Response Analysis**
 
-The frequency response of the line and XLR preamplifier configurations is evaluated through LTspice AC analysis to characterize their behavior across the audio frequency range.
-
-**Line Preamplifier:**
-
-![Line preamplifier frequency response](img/Line%20preamplifier%20frequency%20response.png)
+The frequency response of the XLR and line inputs is evaluated at maximum gain (gain potentiometer at 0 Ω) and at minimum gain (10 kΩ). The line input source includes a ×10 factor that represents the higher line level, so its curve sits 20 dB above the real preamplifier gain.
 
 **XLR Preamplifier:**
 
-![XLR preamplifier frequency response](img/XLR%20preamplifier%20frequency%20response.png)
+![XLR preamplifier frequency response (Gmax, Gmin)](AudioMixer%20-%20LTSpice/Mic-Line%20amplifier/results/img/XLR%20preamplifier%20frequency%20response%20%28Gmax,%20Gmin%29.png)
+
+**Line Preamplifier:**
+
+![Line preamplifier frequency response (Gmax, Gmin)](AudioMixer%20-%20LTSpice/Mic-Line%20amplifier/results/img/Line%20preamplifier%20frequency%20response%20%28Gmax,%20Gmin%29.png)
+
+**Monte Carlo AC Analysis**
+
+A 300-run Monte Carlo analysis with 1% resistors evaluates the spread of the XLR preamplifier gain at maximum and minimum gain. At 1 kHz the gain is 45.6 dB ± 0.25 dB at maximum and 9.1 dB ± 0.2 dB at minimum (σ ≈ 0.07 dB).
+
+| Maximum gain | Minimum gain |
+|:---:|:---:|
+| <img src="AudioMixer%20-%20LTSpice/Mic-Line%20amplifier/results/img/XLR%20preamplifier%20Monte%20Carlo%20Gmax%20%28300%20runs%29.png" alt="XLR preamplifier Monte Carlo Gmax (300 runs)"/> | <img src="AudioMixer%20-%20LTSpice/Mic-Line%20amplifier/results/img/XLR%20preamplifier%20Monte%20Carlo%20Gmin%20%28300%20runs%29.png" alt="XLR preamplifier Monte Carlo Gmin (300 runs)"/> |
 
 **Transient Response Analysis – 5 kHz Differential Input**
 
-A 5 kHz differential sinusoidal signal is applied to the XLR preamplifier to evaluate its transient response under maximum and minimum gain configurations.
+A 5 kHz, 30 mV differential sinusoidal signal is applied to the XLR preamplifier, with the gain at maximum and at minimum.
 
 **Input Signal:**
 
-![XLR 5 kHz differential sinusoidal input](img/XLR%205kHz%20Differential%20Sinusoidal%20input.png)
+![XLR 5kHz differential input](AudioMixer%20-%20LTSpice/Mic-Line%20amplifier/results/img/XLR%205kHz%20differential%20input.png)
 
 **Maximum Gain Configuration:**
 
-![XLR preamplifier 5 kHz sinusoidal input response maximum gain](img/XLR%20Preamplifier%205kHz%20Sinusoidal%20input%20response%20Gmax.png)
+![XLR preamplifier 5kHz response Gmax](AudioMixer%20-%20LTSpice/Mic-Line%20amplifier/results/img/XLR%20preamplifier%205kHz%20response%20Gmax.png)
 
 **Minimum Gain Configuration:**
 
-![XLR preamplifier 5 kHz sinusoidal input response minimum gain](img/XLR%20Preamplifier%205kHz%20Sinusoidal%20input%20response%20Gmin.png)
-
-**Monte Carlo Transient Analysis**
-
-A Monte Carlo simulation consisting of 300 runs is performed to evaluate the variability of the XLR preamplifier transient response due to component tolerances, considering both maximum and minimum gain configurations.
-
-**Maximum Gain Configuration:**
-
-![Microphone line amplifier transient Monte Carlo maximum gain](img/Mic-Line-Amp_transientMontecarlo%20Gmax.png)
-
-**Minimum Gain Configuration:**
-
-![Microphone line amplifier transient Monte Carlo minimum gain](img/Mic-Line-Amp_transientMontecarlo%20Gmin.png)
+![XLR preamplifier 5kHz response Gmin](AudioMixer%20-%20LTSpice/Mic-Line%20amplifier/results/img/XLR%20preamplifier%205kHz%20response%20Gmin.png)
 
 **Noise Analysis**
 
-LTspice noise analysis is performed to evaluate the output noise spectral density of the preamplifier stages. Different operational-amplifier configurations are compared to investigate their noise contributions.
+The XLR and line preamplifiers are always summed at the output (R33/R34), so the output noise is the same whichever input is in use. The simulated output noise density at maximum gain gives 130 µVrms in the 20 Hz – 20 kHz band. Referred to the input, this is about 0.7 µVrms for the XLR input (45.6 dB gain). For the line input it is about 7 µVrms (25.4 dB gain).
 
-![Noise spectral density comparison](img/noise_comparison.png)
-
-The noise simulations are still being refined, particularly regarding the accuracy of the operational-amplifier noise models and their consistency with datasheet specifications.
+![Preamplifier output noise density (Gmax)](AudioMixer%20-%20LTSpice/Mic-Line%20amplifier/results/img/Preamplifier%20output%20noise%20density%20%28Gmax%29.png)
 
 ### 3. Mixer
 
+The simulation matches the mixer board. Four input buffers drive the inverting summing amplifier, followed by the volume potentiometer and two complementary push-pull output stages, one in phase and one inverted. Each output stage has 1N914 bias diodes with 10 kΩ bias resistors, BCX56/BCX53 transistors with 10 Ω emitter resistors, and a 22 Ω series resistor before the 10 µF output capacitor.
+
 **Transient Response Analysis**
 
-Transient simulations are performed to evaluate the time-domain behavior of the mixer circuit.
+All four inputs are driven with a 1 Vpk, 5 kHz sine. The two outputs are 4 Vpk and in antiphase.
 
-![Mixer Transient Analysis](img/Mixer%20Transient%20Analysis.png)
+![Mixer 5kHz transient response (4 inputs, 1 Vpk)](AudioMixer%20-%20LTSpice/4ChannelMixer/results/img/Mixer%205kHz%20transient%20response%20%284%20inputs,%201%20Vpk%29.png)
 
-**Monte Carlo Transient Analysis**
+**AC Frequency Response Analysis**
 
-A Monte Carlo simulation consisting of 300 runs is performed to investigate output voltage variations caused by component tolerances.
+![Mixer frequency response](AudioMixer%20-%20LTSpice/4ChannelMixer/results/img/Mixer%20frequency%20response.png)
 
-![Mixer Output Voltage Monte Carlo Simulation (300 runs)](img/Mixer%20Output%20Voltage%20Monte%20Carlo%20Simulation%20(300%20runs).png)
+**Monte Carlo AC Analysis**
+
+A 300-run Monte Carlo analysis with 1% resistors evaluates the gain spread of both outputs. With all four inputs driven, the gain is 12.0 dB ± 0.25 dB (σ = 0.09 dB) and the bandwidth is flat up to about 500 kHz.
+
+![Mixer Monte Carlo (300 runs)](AudioMixer%20-%20LTSpice/4ChannelMixer/results/img/Mixer%20Monte%20Carlo%20%28300%20runs%29.png)
+
+**Output Short-Circuit Test**
+
+With a 1 Ω load and the outputs driven into saturation, the output current is limited to about 150 mA peak. The base current that the 10 kΩ bias resistors can supply (about 1.4 mA) limits the drive, and the current flows through the BCX56 on the positive half-wave and the BCX53 on the negative one.
+
+![Mixer output short circuit (Rload 1 ohm)](AudioMixer%20-%20LTSpice/4ChannelMixer/results/img/Mixer%20output%20short%20circuit%20%28Rload%201%20ohm%29.png)
+
+### 4. Clipping Indicator
+
+A single 1 ms pulse of +12 V, 0 V and −12 V is applied to the detector input. Both polarities trip the window comparator. The LED current (about 8 mA) is held for roughly 65 ms after the pulse, while the Darlington base node recovers through the 3.3 MΩ pull-up resistor.
+
+![Clip LED - 1 ms pulse response](AudioMixer%20-%20LTSpice/ClippingLed/results/img/Clip%20LED%20-%201%20ms%20pulse%20response.png)
+
+### 5. Power Supply Rail Splitter
+
+The board is supplied with a single 30 V supply and a balanced 50 mA load on each rail. An unbalanced load is then ramped from 0 to ±100 mA. The virtual ground moves by about 0.4 V at 10 mA of imbalance and by about 1.2–2 V at 50 mA. This is because the 47 kΩ divider supplies very little base current, so the splitter is only suitable for small load imbalances. With a dual supply (JP9 closed), the splitter is bypassed.
+
+![Rail splitter - unbalanced load ramp](AudioMixer%20-%20LTSpice/PowerSupplySplitter/results/img/Rail%20splitter%20-%20unbalanced%20load%20ramp.png)
 
 ## PCB Design
 
@@ -191,44 +215,37 @@ Its schematic is organized around the same functional blocks as the single-chann
 ├── README.md
 │
 ├── AudioMixer - LTSpice/
-│   ├── 3bEq/
+│   ├── 3bEq/                    # three-band equalizer (NE5532)
 │   │   ├── AudioMixer - 3bEq.asc
 │   │   ├── NE5532.sub
-│   │   └── Montecarlo/
-│   │
-│   ├── ClippingLed/
+│   │   └── results/             # .txt exports, img/ (PNG), pdf/
+│   ├── 4ChannelMixer/           # summing amp + push-pull output stages
+│   │   ├── 4ChannelMixer.asc
+│   │   ├── BCX56.spice, BCX5316Q.spice, NE5532.sub
+│   │   └── results/
+│   ├── ClippingLed/             # window comparator + Darlington hold
 │   │   ├── ClippingLed.asc
-│   │   └── lm393.lib
-│   │
-│   └── Mic-Line amplifier/
-│       ├── AudioMixer - Mic-Line-amp.asc
-│       └── NE5532.sub
+│   │   ├── lm393.lib, MMBTA14.sub
+│   │   └── results/
+│   ├── Mic-Line amplifier/      # XLR + line preamplifiers
+│   │   ├── AudioMixer - Mic-Line-amp.asc
+│   │   ├── NE5532.sub
+│   │   └── results/
+│   └── PowerSupplySplitter/     # virtual-ground rail splitter
+│       ├── PowerSupplySplitter.asc
+│       ├── BCX56.spice, BCX5316Q.spice
+│       └── results/
 │
 ├── AudioMixer - ModularBoards/
 │   ├── spec.txt
-│   │
 │   ├── 4ChannelMixerBoard/
-│   │   ├── Mixer_circuit.kicad_pro
-│   │   ├── Mixer_circuit.kicad_sch
-│   │   └── Mixer_circuit.kicad_pcb
-│   │
+│   │   └── Mixer_circuit.kicad_pro / .kicad_sch / .kicad_pcb
 │   ├── SignalConditioning - OneChannel - Mic-Line/
-│   │   ├── AudioMixer.kicad_pro
-│   │   ├── AudioMixer.kicad_sch
-│   │   ├── AudioMixer.kicad_pcb
-│   │   ├── Mic-Line_preamp.kicad_sch
-│   │   ├── 3_band_equalizer.kicad_sch
-│   │   ├── Level_and_FXSend.kicad_sch
-│   │   └── Power_supply.kicad_sch
-│   │
+│   │   ├── AudioMixer.kicad_pro / .kicad_sch / .kicad_pcb
+│   │   └── Mic-Line_preamp, 3_band_equalizer, Level_and_FXSend, Power_supply (.kicad_sch)
 │   └── SignalConditioning - TwoChannels - R-L-Line/
-│       ├── AudioMixer.kicad_pro
-│       ├── AudioMixer.kicad_sch
-│       ├── AudioMixer.kicad_pcb
-│       ├── Mic-Line_preamp.kicad_sch
-│       ├── 3_band_equalizer.kicad_sch
-│       ├── Level_and_FXSend.kicad_sch
-│       └── Power_supply.kicad_sch
+│       ├── AudioMixer.kicad_pro / .kicad_sch / .kicad_pcb
+│       └── Mic-Line_preamp, 3_band_equalizer, Level_and_FXSend, Power_supply (.kicad_sch)
 │
-└── img/
+└── img/                         # circuit diagrams and PCB renders
 ```
