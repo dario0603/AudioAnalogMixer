@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\posta\\Desktop\\KiCad files\\AudioAnalogMixer\\AudioMixer - ModularBoards\\4ChannelMixerBoard\\Mixer_circuit.kicad_sch")
-		(date "2026-12-23T23:39:16")
+		(date "2026-12-28T01:09:58")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -10403,7 +10403,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7ce9f8d1-0ec1-4cf1-a926-a6a4fd616948" "c1f68a3f-b838-438f-b34e-8dce802f445b"
+			(tstamps "c1f68a3f-b838-438f-b34e-8dce802f445b" "7ce9f8d1-0ec1-4cf1-a926-a6a4fd616948"
 				"38f22001-3d5d-4ca2-9c8d-fddce6057314"
 			)
 			(units
@@ -10487,7 +10487,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a52ac7b7-d798-438a-997a-b31fb8febb43" "d080e17b-2b0e-4328-83d0-abde1b31f9fc"
+			(tstamps "d080e17b-2b0e-4328-83d0-abde1b31f9fc" "a52ac7b7-d798-438a-997a-b31fb8febb43"
 				"57c2da65-e0a5-4597-bc0d-d3b1c2cb0ad4"
 			)
 			(units
@@ -10739,7 +10739,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "830e8f7e-a28d-4f84-b98a-f08137fb3e1b" "c56c3273-cf96-42b6-b49b-a00ac7387e3b"
+			(tstamps "c56c3273-cf96-42b6-b49b-a00ac7387e3b" "830e8f7e-a28d-4f84-b98a-f08137fb3e1b"
 				"26ebecca-1785-4b87-865b-c73f98897a21"
 			)
 			(units
@@ -10823,7 +10823,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f04a6d0b-98d2-4c46-8160-a15282a28878" "415ac9b6-dc2a-44c3-b913-c0304d31f96b"
+			(tstamps "415ac9b6-dc2a-44c3-b913-c0304d31f96b" "f04a6d0b-98d2-4c46-8160-a15282a28878"
 				"1c482925-8dda-459e-a371-0f0e78b51670"
 			)
 			(units
@@ -10907,7 +10907,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c5ba3ff0-d5bc-40fd-a007-c01fdf619cd0" "f179c422-5164-4359-a449-5f356aa3a22f"
+			(tstamps "f179c422-5164-4359-a449-5f356aa3a22f" "c5ba3ff0-d5bc-40fd-a007-c01fdf619cd0"
 				"3da842a8-2fd5-41b1-9aa5-b979de6b2604"
 			)
 			(units
@@ -11159,7 +11159,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dc298d2b-a501-4909-a98a-10f6ca007cac" "dbd36959-21ff-459f-9b30-20b30d0b919d"
+			(tstamps "dbd36959-21ff-459f-9b30-20b30d0b919d" "dc298d2b-a501-4909-a98a-10f6ca007cac"
 				"99495477-f7a6-47c2-8ebd-9a31d7a8599e"
 			)
 			(units
@@ -11243,7 +11243,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5cd780a8-bdc6-4558-90b4-b0d2e67a8f6f" "d239bf27-0abb-4dbf-94e5-a86ea4ebe618"
+			(tstamps "d239bf27-0abb-4dbf-94e5-a86ea4ebe618" "5cd780a8-bdc6-4558-90b4-b0d2e67a8f6f"
 				"1dc64d40-b836-4514-a47a-cffc799260fe"
 			)
 			(units
@@ -11411,7 +11411,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ce92485e-becf-47fb-a713-9d93afeec833" "fa214bd6-f7ac-4cb2-a172-2a20ef58ac2e"
+			(tstamps "fa214bd6-f7ac-4cb2-a172-2a20ef58ac2e" "ce92485e-becf-47fb-a713-9d93afeec833"
 				"6b6890ef-06a7-444a-94a5-6caa21afb408"
 			)
 			(units
@@ -11456,10 +11456,121 @@
 				)
 			)
 		)
+		(comp
+			(ref "U14")
+			(value "LM321")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(datasheet "https://www.lcsc.com/product-detail/C457686.html")
+			(description "Low Power Single Operational Amplifier, SOT-23-5, LCSC:C457686")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C457686.html")
+				(field
+					(name "Description") "Low Power Single Operational Amplifier, SOT-23-5, LCSC:C457686")
+			)
+			(libsource
+				(lib "Amplifier_Operational")
+				(part "LM321")
+				(description "Low Power Single Operational Amplifier, SOT-23-5")
+			)
+			(property
+				(name "Sheetname")
+				(value "Mixer_circuit")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Mixer_circuit.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "single opamp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "618151dd-f81e-4f93-ad6a-9d0821f35297")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
 	)
 	(groups)
 	(variants)
 	(libparts
+		(libpart
+			(lib "Amplifier_Operational")
+			(part "LM321")
+			(description "Low Power Single Operational Amplifier, SOT-23-5")
+			(docs "http://www.ti.com/lit/ds/symlink/lm321.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LM321")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/lm321.pdf")
+				(field
+					(name "Description") "Low Power Single Operational Amplifier, SOT-23-5")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "V-")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "-")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "V+")
+					(type "power_in")
+				)
+			)
+		)
 		(libpart
 			(lib "Amplifier_Operational")
 			(part "NE5532")
@@ -12045,6 +12156,12 @@
 				(pin "3")
 				(pinfunction "E_3")
 				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "3")
+				(pinfunction "-_3")
+				(pintype "input")
 			)
 		)
 		(net
@@ -13576,16 +13693,6 @@
 			(name "Net-(Q11-B)")
 			(class "Default")
 			(node
-				(ref "C18")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C19")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "Q11")
 				(pin "1")
 				(pinfunction "B_1")
@@ -13598,14 +13705,9 @@
 				(pintype "input")
 			)
 			(node
-				(ref "R53")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R54")
-				(pin "1")
-				(pintype "passive")
+				(ref "U14")
+				(pin "4")
+				(pintype "output")
 			)
 		)
 		(net
@@ -14704,6 +14806,37 @@
 		)
 		(net
 			(code "111")
+			(name "Net-(U14-+)")
+			(class "Default")
+			(node
+				(ref "C18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R53")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R54")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "112")
 			(name "Tone1_L")
 			(class "Default")
 			(node
@@ -14725,7 +14858,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "113")
 			(name "Tone1_R")
 			(class "Default")
 			(node
@@ -14747,7 +14880,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "114")
 			(name "Tone2_L")
 			(class "Default")
 			(node
@@ -14769,7 +14902,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "115")
 			(name "Tone2_R")
 			(class "Default")
 			(node
@@ -14791,7 +14924,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "116")
 			(name "Tone3_L")
 			(class "Default")
 			(node
@@ -14813,7 +14946,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "117")
 			(name "Tone3_R")
 			(class "Default")
 			(node
@@ -14835,7 +14968,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "118")
 			(name "Tone4_L")
 			(class "Default")
 			(node
@@ -14857,7 +14990,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "119")
 			(name "Tone4_R")
 			(class "Default")
 			(node
@@ -14879,7 +15012,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "120")
 			(name "VCC")
 			(class "Power,Default")
 			(node
@@ -15077,6 +15210,12 @@
 				(pintype "power_in")
 			)
 			(node
+				(ref "U14")
+				(pin "5")
+				(pinfunction "V+_5")
+				(pintype "power_in")
+			)
+			(node
 				(ref "U2")
 				(pin "8")
 				(pinfunction "V+_8")
@@ -15126,7 +15265,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "121")
 			(name "VSS")
 			(class "Power,Default")
 			(node
@@ -15321,6 +15460,12 @@
 				(ref "U13")
 				(pin "4")
 				(pinfunction "V-_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U14")
+				(pin "2")
+				(pinfunction "V-_2")
 				(pintype "power_in")
 			)
 			(node

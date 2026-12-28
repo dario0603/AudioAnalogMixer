@@ -62,7 +62,7 @@ The comparator circuit is simulated separately so that its threshold and hold ti
 
 ### 5. Power Supply Rail Splitter
 
-When the board is powered from a single supply, Q11 (BCX56) and Q12 (BCX53) work as complementary emitter followers. They create the virtual ground at half the supply voltage, set by the R60/R61 47 kΩ divider. With a dual supply, jumper JP9 ties the virtual ground to the power ground.
+When the board is powered from a single supply, the R60/R61 47 kΩ divider sets the reference at half the supply voltage. An LM321 op-amp (U8) compares the virtual ground with this reference and drives Q11 (BCX56) and Q12 (BCX53) as complementary emitter followers. Feedback is taken from the virtual ground itself, so it stays at mid-supply regardless of the load imbalance. With a dual supply, jumper JP9 ties the virtual ground to the power ground.
 
 ## Simulations
 
@@ -138,7 +138,7 @@ The XLR and line preamplifiers are always summed at the output (R33/R34), so the
 
 ### 3. Mixer
 
-The simulation matches the mixer board. Four input buffers drive the inverting summing amplifier, followed by the volume potentiometer and two complementary push-pull output stages, one in phase and one inverted. Each output stage has 1N914 bias diodes with 10 kΩ bias resistors, BCX56/BCX53 transistors with 10 Ω emitter resistors, and a 22 Ω series resistor before the 10 µF output capacitor.
+The simulation matches the mixer board. Four input buffers drive the inverting summing amplifier, followed by the volume potentiometer and two complementary push-pull output stages, one in phase and one inverted. Each output stage has 1N914 bias diodes with 4.7 kΩ bias resistors, BCX56/BCX53 transistors with 10 Ω emitter resistors, and a 22 Ω series resistor before the 10 µF output capacitor.
 
 **Transient Response Analysis**
 
@@ -158,7 +158,7 @@ A 300-run Monte Carlo analysis with 1% resistors evaluates the gain spread of bo
 
 **Output Short-Circuit Test**
 
-With a 1 Ω load and the outputs driven into saturation, the output current is limited to about 150 mA peak. The base current that the 10 kΩ bias resistors can supply (about 1.4 mA) limits the drive, and the current flows through the BCX56 on the positive half-wave and the BCX53 on the negative one.
+With a 1 Ω load and the outputs driven into saturation, the output current is limited to about 220 mA peak. The base current that the 4.7 kΩ bias resistors can supply (about 3 mA) limits the drive. The current does not rise in proportion because the transistor gain drops at high collector current. The current flows through the BCX56 on the positive half-wave and the BCX53 on the negative one. Each bias resistor dissipates about 45 mW, within the 100 mW rating of the 0603 package.
 
 ![Mixer output short circuit (Rload 1 ohm)](AudioMixer%20-%20LTSpice/4ChannelMixer/results/img/Mixer%20output%20short%20circuit%20%28Rload%201%20ohm%29.png)
 
@@ -170,9 +170,9 @@ A single 1 ms pulse of +12 V, 0 V and −12 V is applied to the detector input. 
 
 ### 5. Power Supply Rail Splitter
 
-The board is supplied with a single 30 V supply and a balanced 50 mA load on each rail. An unbalanced load is then ramped from 0 to ±100 mA. The virtual ground moves by about 0.4 V at 10 mA of imbalance and by about 1.2–2 V at 50 mA. This is because the 47 kΩ divider supplies very little base current, so the splitter is only suitable for small load imbalances. With a dual supply (JP9 closed), the splitter is bypassed.
+The board is supplied with a single 30 V supply, and the load on the virtual ground is swept by DC analysis from −500 mA to +500 mA. The op-amp loop holds the virtual ground at 15.000 V across the whole range. The BCX56 supplies the positive load current and the BCX53 sinks the negative one. The simulation uses the ADTL082 model from the LTspice library in place of the LM321 fitted on the board.
 
-![Rail splitter - unbalanced load ramp](AudioMixer%20-%20LTSpice/PowerSupplySplitter/results/img/Rail%20splitter%20-%20unbalanced%20load%20ramp.png)
+![Rail splitter - DC load regulation](AudioMixer%20-%20LTSpice/PowerSupplySplitter/results/img/Rail%20splitter%20-%20DC%20load%20regulation.png)
 
 ## PCB Design
 

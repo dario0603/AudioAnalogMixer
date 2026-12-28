@@ -5,42 +5,38 @@
 	(uuid "524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3")
 	(paper "A2")
 	(lib_symbols
-	(symbol "power:PWR_FLAG"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
+		(symbol "Amplifier_Operational:LM321"
 			(pin_names
-				(offset 0)
-				(hide yes)
+				(offset 0.127)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#FLG"
-				(at 0 1.905 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "PWR_FLAG"
-				(at 0 3.81 0)
+			(property "Reference" "U"
+				(at 0 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Footprint" ""
+			(property "Value" "LM321"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -51,7 +47,7 @@
 					)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm321.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -62,7 +58,7 @@
 					)
 				)
 			)
-			(property "Description" "Special symbol for telling ERC where power comes from"
+			(property "Description" "Low Power Single Operational Amplifier, SOT-23-5"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -73,7 +69,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "flag power"
+			(property "ki_keywords" "single opamp"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -84,11 +80,36 @@
 					)
 				)
 			)
-			(symbol "PWR_FLAG_0_0"
-				(pin power_out line
-					(at 0 0 90)
-					(length 0)
-					(name ""
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LM321_0_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "LM321_1_1"
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -103,18 +124,76 @@
 						)
 					)
 				)
-			)
-			(symbol "PWR_FLAG_0_1"
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
-					(stroke
-						(width 0)
-						(type default)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
-					(fill
-						(type none)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
 					)
 				)
 			)
@@ -2863,6 +2942,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:VCC"
 			(power global)
 			(pin_numbers
@@ -3161,9 +3355,19 @@
 		)
 		(uuid "93ccaa2c-bc6f-4ee1-8239-9db0ef57949e")
 	)
+	(text "Power flags (ERC)"
+		(exclude_from_sim no)
+		(at 523.24 344.17 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "9417ccf7-0d33-4b25-843b-f5d9dfe5ce2a")
+	)
 	(text "Bridge SingleSupply if the board is\npowered with a single 30V power supply\nand not with a dual +-15V"
 		(exclude_from_sim no)
-		(at 465.328 351.79 0)
+		(at 474.218 358.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3396,6 +3600,12 @@
 		(uuid "3364323e-e838-4841-8a6e-5713a0ecfc56")
 	)
 	(junction
+		(at 405.13 367.03)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "34af8d3e-86eb-4086-9019-9dbb718a2efe")
+	)
+	(junction
 		(at 510.54 269.24)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3406,12 +3616,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "37db54f1-7d64-4127-840c-f70f92011bd5")
-	)
-	(junction
-		(at 402.59 373.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3aef0bbf-6858-4c3a-a9b8-4b97195bfe6e")
 	)
 	(junction
 		(at 345.44 300.99)
@@ -3552,6 +3756,12 @@
 		(uuid "5db34c39-85b8-4366-a5d5-843bfba4d813")
 	)
 	(junction
+		(at 412.75 392.43)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5dd570f7-cb59-4cc7-9cd1-826982477359")
+	)
+	(junction
 		(at 466.09 166.37)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3582,12 +3792,6 @@
 		(uuid "6580a1ba-b1a0-4c56-abce-56fa870f0532")
 	)
 	(junction
-		(at 412.75 373.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6a3efa16-90f8-4388-a38f-396037809b18")
-	)
-	(junction
 		(at 97.79 204.47)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3598,6 +3802,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "736e042e-2d5b-4fde-85cd-844578798360")
+	)
+	(junction
+		(at 405.13 379.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "743cb051-39dd-4657-8288-6f6aee8fea78")
 	)
 	(junction
 		(at 416.56 322.58)
@@ -3624,6 +3834,12 @@
 		(uuid "76db5c56-a61b-4c20-ad4c-34bb76005a2c")
 	)
 	(junction
+		(at 429.26 369.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7723432c-1e8e-4530-aead-9a02e48fd9e5")
+	)
+	(junction
 		(at 356.87 321.31)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3642,7 +3858,7 @@
 		(uuid "7bc5f902-84fd-4f98-b1a7-4eaa4b251716")
 	)
 	(junction
-		(at 412.75 386.08)
+		(at 405.13 392.43)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7cffacce-e074-4653-9b06-1380ef14d79b")
@@ -3676,12 +3892,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "83740bc2-ef1a-4f32-b5ed-0dc6239da189")
-	)
-	(junction
-		(at 412.75 353.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "85cac0ae-90a5-4753-8d8e-ef9e8288cc11")
 	)
 	(junction
 		(at 391.16 270.51)
@@ -3730,6 +3940,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "964dbca5-988c-4032-b2c4-6bc64c1ac845")
+	)
+	(junction
+		(at 412.75 346.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9b1d290c-61d2-4f6c-8b2a-8b6553b18803")
 	)
 	(junction
 		(at 261.62 161.29)
@@ -3798,7 +4014,7 @@
 		(uuid "a9763538-fe63-4038-93cf-bdbaf2cf81bb")
 	)
 	(junction
-		(at 430.53 340.36)
+		(at 439.42 346.71)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a9972d5d-e1c4-4b64-98fc-1d6943c569d4")
@@ -3870,16 +4086,16 @@
 		(uuid "b68f8fa7-d228-4ccd-bc13-32d158cb770f")
 	)
 	(junction
-		(at 402.59 353.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "baab28b5-7da2-4896-82c3-02e3e85ea5ac")
-	)
-	(junction
 		(at 118.11 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bd5a38b1-8b34-44da-9d71-94404a4b9c27")
+	)
+	(junction
+		(at 405.13 359.41)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c14a6c6d-5b66-4210-adfe-d859ee6f4be5")
 	)
 	(junction
 		(at 175.26 295.91)
@@ -4002,7 +4218,7 @@
 		(uuid "d9b48345-65c4-4eba-afb8-9a985b106fd0")
 	)
 	(junction
-		(at 412.75 340.36)
+		(at 405.13 346.71)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "daa76013-8216-4b8e-a40c-787c144c6cc4")
@@ -4164,13 +4380,13 @@
 		(uuid "fbbe22df-17aa-469c-b6f3-935fc4285ce0")
 	)
 	(junction
-		(at 430.53 363.22)
+		(at 439.42 369.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fbdfd2b0-e6ab-44ff-a491-a1f2c7b00709")
 	)
 	(junction
-		(at 430.53 386.08)
+		(at 439.42 392.43)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fd67bebf-83ca-4369-80b1-84f324d3bdb4")
@@ -4203,6 +4419,16 @@
 	)
 	(wire
 		(pts
+			(xy 402.59 372.11) (xy 407.67 372.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "015d5685-cd0a-4b32-a629-08bdffed5050")
+	)
+	(wire
+		(pts
 			(xy 165.1 106.68) (xy 165.1 114.3)
 		)
 		(stroke
@@ -4230,6 +4456,16 @@
 			(type default)
 		)
 		(uuid "0240ab3b-4a07-41a6-b7b6-1f46bf8da940")
+	)
+	(wire
+		(pts
+			(xy 394.97 382.27) (xy 394.97 379.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02454512-d31c-486b-a97b-863fbe2324b0")
 	)
 	(wire
 		(pts
@@ -4353,7 +4589,7 @@
 	)
 	(wire
 		(pts
-			(xy 430.53 363.22) (xy 448.31 363.22)
+			(xy 439.42 369.57) (xy 457.2 369.57)
 		)
 		(stroke
 			(width 0)
@@ -4603,6 +4839,16 @@
 	)
 	(wire
 		(pts
+			(xy 431.8 359.41) (xy 429.26 359.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10382467-3f84-46d4-9453-3d6da27fc75f")
+	)
+	(wire
+		(pts
 			(xy 100.33 328.93) (xy 97.79 328.93)
 		)
 		(stroke
@@ -4630,6 +4876,26 @@
 			(type default)
 		)
 		(uuid "10cb0eab-8402-469e-b115-a666e0fb0e6a")
+	)
+	(wire
+		(pts
+			(xy 405.13 379.73) (xy 405.13 382.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10d2e792-1578-4742-8d4c-861ba7e34841")
+	)
+	(wire
+		(pts
+			(xy 405.13 346.71) (xy 405.13 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11443acb-0c3a-4051-a1d1-45c075a66b78")
 	)
 	(wire
 		(pts
@@ -4703,16 +4969,6 @@
 	)
 	(wire
 		(pts
-			(xy 412.75 373.38) (xy 412.75 375.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "13af196a-60eb-4482-9285-39154ca661b2")
-	)
-	(wire
-		(pts
 			(xy 313.69 105.41) (xy 304.8 105.41)
 		)
 		(stroke
@@ -4740,6 +4996,16 @@
 			(type default)
 		)
 		(uuid "1457103c-18a4-4c07-a4c6-8da751ec9065")
+	)
+	(wire
+		(pts
+			(xy 429.26 379.73) (xy 431.8 379.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "148927d4-f577-469d-84c6-96da260dcc87")
 	)
 	(wire
 		(pts
@@ -4773,16 +5039,6 @@
 	)
 	(wire
 		(pts
-			(xy 402.59 373.38) (xy 402.59 353.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "15369dc7-4838-48f8-8182-3f8046671b81")
-	)
-	(wire
-		(pts
 			(xy 429.26 270.51) (xy 440.69 270.51)
 		)
 		(stroke
@@ -4810,6 +5066,16 @@
 			(type default)
 		)
 		(uuid "16bc1846-38ba-45ae-a0c2-8b680796be0e")
+	)
+	(wire
+		(pts
+			(xy 538.48 353.06) (xy 538.48 360.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16ebaba8-bb45-4a0d-acbf-147b8f3fbd7a")
 	)
 	(wire
 		(pts
@@ -5543,7 +5809,7 @@
 	)
 	(wire
 		(pts
-			(xy 412.75 386.08) (xy 402.59 386.08)
+			(xy 405.13 392.43) (xy 394.97 392.43)
 		)
 		(stroke
 			(width 0)
@@ -5663,7 +5929,7 @@
 	)
 	(wire
 		(pts
-			(xy 455.93 363.22) (xy 458.47 363.22)
+			(xy 464.82 369.57) (xy 467.36 369.57)
 		)
 		(stroke
 			(width 0)
@@ -5690,16 +5956,6 @@
 			(type default)
 		)
 		(uuid "38d6f6e9-9771-40ff-aace-8be999a75176")
-	)
-	(wire
-		(pts
-			(xy 412.75 340.36) (xy 430.53 340.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39016bca-aab6-440e-89bd-432e630f31c6")
 	)
 	(wire
 		(pts
@@ -5740,16 +5996,6 @@
 			(type default)
 		)
 		(uuid "3b7e1012-da7a-4e6e-bb97-0a338c00624a")
-	)
-	(wire
-		(pts
-			(xy 402.59 353.06) (xy 412.75 353.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3c7db6bf-8ade-4c98-afa1-1c36a4bc7c93")
 	)
 	(wire
 		(pts
@@ -6023,7 +6269,7 @@
 	)
 	(wire
 		(pts
-			(xy 430.53 363.22) (xy 430.53 368.3)
+			(xy 439.42 369.57) (xy 439.42 374.65)
 		)
 		(stroke
 			(width 0)
@@ -6123,6 +6369,16 @@
 	)
 	(wire
 		(pts
+			(xy 394.97 359.41) (xy 394.97 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c352b06-8dab-4580-893e-5d3fbb810874")
+	)
+	(wire
+		(pts
 			(xy 236.22 364.49) (xy 238.76 364.49)
 		)
 		(stroke
@@ -6193,7 +6449,7 @@
 	)
 	(wire
 		(pts
-			(xy 430.53 386.08) (xy 430.53 378.46)
+			(xy 439.42 392.43) (xy 439.42 384.81)
 		)
 		(stroke
 			(width 0)
@@ -6210,6 +6466,16 @@
 			(type default)
 		)
 		(uuid "4e89889a-98de-46a4-a35a-581119d1ad07")
+	)
+	(wire
+		(pts
+			(xy 429.26 359.41) (xy 429.26 369.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ec5d923-1465-4a6b-90c5-0094dcf6ca46")
 	)
 	(wire
 		(pts
@@ -6283,16 +6549,6 @@
 	)
 	(wire
 		(pts
-			(xy 422.91 353.06) (xy 412.75 353.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "52673839-0a07-4d89-b457-5aaf7bf453be")
-	)
-	(wire
-		(pts
 			(xy 165.1 304.8) (xy 165.1 312.42)
 		)
 		(stroke
@@ -6320,6 +6576,16 @@
 			(type default)
 		)
 		(uuid "53367dc4-ec9a-467f-9c3b-65d630714da1")
+	)
+	(wire
+		(pts
+			(xy 429.26 369.57) (xy 429.26 379.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53592fab-1624-4515-8e55-475e5b8286ba")
 	)
 	(wire
 		(pts
@@ -6353,17 +6619,7 @@
 	)
 	(wire
 		(pts
-			(xy 412.75 350.52) (xy 412.75 353.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5506c313-ba4c-4841-a312-f665ee38fafe")
-	)
-	(wire
-		(pts
-			(xy 412.75 383.54) (xy 412.75 386.08)
+			(xy 405.13 389.89) (xy 405.13 392.43)
 		)
 		(stroke
 			(width 0)
@@ -6893,16 +7149,6 @@
 	)
 	(wire
 		(pts
-			(xy 402.59 375.92) (xy 402.59 373.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62ed25d5-5ac2-4a9e-b66f-f2225a2bedf7")
-	)
-	(wire
-		(pts
 			(xy 388.62 228.6) (xy 388.62 231.14)
 		)
 		(stroke
@@ -6973,7 +7219,7 @@
 	)
 	(wire
 		(pts
-			(xy 402.59 342.9) (xy 402.59 340.36)
+			(xy 394.97 349.25) (xy 394.97 346.71)
 		)
 		(stroke
 			(width 0)
@@ -7093,7 +7339,7 @@
 	)
 	(wire
 		(pts
-			(xy 458.47 365.76) (xy 458.47 363.22)
+			(xy 467.36 372.11) (xy 467.36 369.57)
 		)
 		(stroke
 			(width 0)
@@ -7183,7 +7429,7 @@
 	)
 	(wire
 		(pts
-			(xy 430.53 358.14) (xy 430.53 363.22)
+			(xy 439.42 364.49) (xy 439.42 369.57)
 		)
 		(stroke
 			(width 0)
@@ -7320,6 +7566,16 @@
 			(type default)
 		)
 		(uuid "7239af06-eb44-4454-86cb-06c132da3d3e")
+	)
+	(wire
+		(pts
+			(xy 412.75 346.71) (xy 439.42 346.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7290e003-7689-467e-9bdc-dec264beb885")
 	)
 	(wire
 		(pts
@@ -7473,6 +7729,16 @@
 	)
 	(wire
 		(pts
+			(xy 405.13 379.73) (xy 405.13 367.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76bd564d-abee-479c-9023-f74478b13170")
+	)
+	(wire
+		(pts
 			(xy 506.73 158.75) (xy 506.73 170.18)
 		)
 		(stroke
@@ -7550,6 +7816,16 @@
 			(type default)
 		)
 		(uuid "79a0a669-f14e-4b1c-91d8-4d572bc67fbc")
+	)
+	(wire
+		(pts
+			(xy 523.24 353.06) (xy 523.24 360.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "79b5e543-4720-4e2b-bb98-2ede20a589fc")
 	)
 	(wire
 		(pts
@@ -7683,6 +7959,16 @@
 	)
 	(wire
 		(pts
+			(xy 405.13 367.03) (xy 405.13 359.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80b00914-f03f-4f2d-bd9a-5f3774736438")
+	)
+	(wire
+		(pts
 			(xy 147.32 314.96) (xy 147.32 317.5)
 		)
 		(stroke
@@ -7763,7 +8049,7 @@
 	)
 	(wire
 		(pts
-			(xy 430.53 337.82) (xy 430.53 340.36)
+			(xy 439.42 344.17) (xy 439.42 346.71)
 		)
 		(stroke
 			(width 0)
@@ -7810,6 +8096,16 @@
 			(type default)
 		)
 		(uuid "84e219aa-28f8-4f6a-a146-e4c40ba97a54")
+	)
+	(wire
+		(pts
+			(xy 405.13 346.71) (xy 412.75 346.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84e46756-030f-472e-a9f3-57d53e6221d0")
 	)
 	(wire
 		(pts
@@ -7923,17 +8219,7 @@
 	)
 	(wire
 		(pts
-			(xy 412.75 386.08) (xy 430.53 386.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b6ab2c6-a34f-44af-a7fb-14441d9020ea")
-	)
-	(wire
-		(pts
-			(xy 430.53 340.36) (xy 430.53 347.98)
+			(xy 439.42 346.71) (xy 439.42 354.33)
 		)
 		(stroke
 			(width 0)
@@ -7960,16 +8246,6 @@
 			(type default)
 		)
 		(uuid "8c6e4ee7-73a1-4035-a10b-5ab591163ac2")
-	)
-	(wire
-		(pts
-			(xy 412.75 340.36) (xy 412.75 342.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8cb4a616-78de-4a06-9b48-dd9315aa8be8")
 	)
 	(wire
 		(pts
@@ -8360,6 +8636,16 @@
 			(type default)
 		)
 		(uuid "989a308a-86c2-47d7-b7ec-91aad00774b3")
+	)
+	(wire
+		(pts
+			(xy 508 353.06) (xy 508 360.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98c98202-ed7a-446d-ad14-c0ceede06cb6")
 	)
 	(wire
 		(pts
@@ -8830,6 +9116,16 @@
 			(type default)
 		)
 		(uuid "a756955d-325f-469e-a537-87018ec12cf6")
+	)
+	(wire
+		(pts
+			(xy 394.97 359.41) (xy 405.13 359.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7682eb0-c281-4d33-b68f-9b7058058504")
 	)
 	(wire
 		(pts
@@ -9443,16 +9739,6 @@
 	)
 	(wire
 		(pts
-			(xy 402.59 353.06) (xy 402.59 350.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b716a971-26e9-44f3-9eae-4d1e85f984dd")
-	)
-	(wire
-		(pts
 			(xy 85.09 34.29) (xy 87.63 34.29)
 		)
 		(stroke
@@ -9460,6 +9746,16 @@
 			(type default)
 		)
 		(uuid "b7264fa6-de74-4dda-ac21-a2b6b463c257")
+	)
+	(wire
+		(pts
+			(xy 394.97 346.71) (xy 405.13 346.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8ac30b7-7d85-42af-83c4-72a98271cbda")
 	)
 	(wire
 		(pts
@@ -9600,6 +9896,16 @@
 			(type default)
 		)
 		(uuid "bdc65cd2-f1d4-49ca-9b9f-24594e113010")
+	)
+	(wire
+		(pts
+			(xy 412.75 346.71) (xy 412.75 361.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bdd666ce-1734-43e5-bd27-8a74a2fa1b5b")
 	)
 	(wire
 		(pts
@@ -9780,6 +10086,16 @@
 			(type default)
 		)
 		(uuid "c518e56b-9757-4b3b-b3b8-2b4e12bc4fec")
+	)
+	(wire
+		(pts
+			(xy 405.13 392.43) (xy 412.75 392.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5497436-a190-47de-a9ca-5706d74913ae")
 	)
 	(wire
 		(pts
@@ -10023,6 +10339,16 @@
 	)
 	(wire
 		(pts
+			(xy 405.13 367.03) (xy 407.67 367.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cee951c2-5e2f-4a39-8028-fcd0a89bb2cb")
+	)
+	(wire
+		(pts
 			(xy 472.44 97.79) (xy 476.25 97.79)
 		)
 		(stroke
@@ -10143,6 +10469,16 @@
 	)
 	(wire
 		(pts
+			(xy 405.13 379.73) (xy 394.97 379.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d19ec861-cff1-4c62-b51d-401ce78d71e0")
+	)
+	(wire
+		(pts
 			(xy 510.54 259.08) (xy 510.54 256.54)
 		)
 		(stroke
@@ -10190,6 +10526,16 @@
 			(type default)
 		)
 		(uuid "d3b97dc5-ce7d-44ab-ba34-4ad0e211f40f")
+	)
+	(wire
+		(pts
+			(xy 412.75 392.43) (xy 439.42 392.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3efcf97-1069-4121-bd12-842113075496")
 	)
 	(wire
 		(pts
@@ -10463,16 +10809,6 @@
 	)
 	(wire
 		(pts
-			(xy 402.59 373.38) (xy 412.75 373.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dcffc94d-9986-4edb-bb9a-651953c46742")
-	)
-	(wire
-		(pts
 			(xy 304.8 81.28) (xy 304.8 88.9)
 		)
 		(stroke
@@ -10480,16 +10816,6 @@
 			(type default)
 		)
 		(uuid "dd4272b0-2d4d-4e8f-8411-53c2c170d233")
-	)
-	(wire
-		(pts
-			(xy 412.75 373.38) (xy 422.91 373.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dd808598-afbd-4118-90f3-a7c5b504baf2")
 	)
 	(wire
 		(pts
@@ -10603,23 +10929,23 @@
 	)
 	(wire
 		(pts
-			(xy 402.59 340.36) (xy 412.75 340.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e12a5db0-5f19-48bb-a7e5-2db52898db89")
-	)
-	(wire
-		(pts
-			(xy 402.59 386.08) (xy 402.59 383.54)
+			(xy 394.97 392.43) (xy 394.97 389.89)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "e18a96ae-6e05-4775-a11d-b353e06613e0")
+	)
+	(wire
+		(pts
+			(xy 412.75 377.19) (xy 412.75 392.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1a350c1-dd22-4386-ab04-fa3a0208aa25")
 	)
 	(wire
 		(pts
@@ -11133,6 +11459,16 @@
 	)
 	(wire
 		(pts
+			(xy 422.91 369.57) (xy 429.26 369.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f224ffa1-d29a-405b-aefa-824f229993bf")
+	)
+	(wire
+		(pts
 			(xy 64.77 88.9) (xy 67.31 88.9)
 		)
 		(stroke
@@ -11403,6 +11739,16 @@
 	)
 	(wire
 		(pts
+			(xy 405.13 356.87) (xy 405.13 359.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd8e5bea-7d54-4a37-8144-f66153b1a6af")
+	)
+	(wire
+		(pts
 			(xy 342.9 231.14) (xy 340.36 231.14)
 		)
 		(stroke
@@ -11483,7 +11829,7 @@
 	)
 	(wire
 		(pts
-			(xy 430.53 386.08) (xy 430.53 388.62)
+			(xy 439.42 392.43) (xy 439.42 394.97)
 		)
 		(stroke
 			(width 0)
@@ -11492,7 +11838,7 @@
 		(uuid "fffd842e-bb7e-4706-8fe4-7e6dcc1dc462")
 	)
 	(label "Virtual_GND"
-		(at 434.34 363.22 0)
+		(at 443.23 369.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11500,6 +11846,16 @@
 			(justify left bottom)
 		)
 		(uuid "4c4b5868-8f11-438b-a38b-b56bfd3b9aeb")
+	)
+	(label "Virtual_GND"
+		(at 402.59 372.11 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9153b63a-8e5e-4f89-89a3-e22bf7fb25a9")
 	)
 	(global_label "FX1_L"
 		(shape input)
@@ -12996,7 +13352,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 445.77 184.1501 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13018,7 +13374,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 448.31 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -13029,7 +13385,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 448.31 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -14087,7 +14443,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_BJT:BCX56")
-		(at 427.99 353.06 0)
+		(at 436.88 359.41 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14098,7 +14454,7 @@
 		(fields_autoplaced yes)
 		(uuid "1204806c-f447-442c-bdf1-66ad8686ad48")
 		(property "Reference" "Q11"
-			(at 433.07 351.7899 0)
+			(at 441.96 358.1399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14109,7 +14465,7 @@
 			)
 		)
 		(property "Value" "BCX56"
-			(at 433.07 354.3299 0)
+			(at 441.96 360.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14120,7 +14476,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
-			(at 433.07 354.965 0)
+			(at 441.96 361.315 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14133,7 +14489,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C100026.html?s_z=n_q_bcx56"
-			(at 427.99 353.06 0)
+			(at 436.88 359.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14145,7 +14501,7 @@
 			)
 		)
 		(property "Description" "1A Ic, 80V Vce, NPN Medium Power Transistor, SOT-89 LCSC:C100026"
-			(at 427.99 353.06 0)
+			(at 436.88 359.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16052,7 +16408,7 @@
 	)
 	(symbol
 		(lib_id "power:VSS")
-		(at 430.53 388.62 180)
+		(at 439.42 394.97 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16063,7 +16419,7 @@
 		(fields_autoplaced yes)
 		(uuid "21a2f750-49c9-410d-978b-69c9934aef63")
 		(property "Reference" "#PWR052"
-			(at 430.53 384.81 0)
+			(at 439.42 391.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16074,7 +16430,7 @@
 			)
 		)
 		(property "Value" "VSS"
-			(at 430.53 393.7 0)
+			(at 439.42 400.05 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16084,7 +16440,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 430.53 388.62 0)
+			(at 439.42 394.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16095,7 +16451,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 430.53 388.62 0)
+			(at 439.42 394.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16106,7 +16462,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VSS\""
-			(at 430.53 388.62 0)
+			(at 439.42 394.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16282,6 +16638,83 @@
 			(project "Mixer_circuit"
 				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
 					(reference "R82")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 538.48 353.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "24956f24-de73-482a-bb93-4c2d1e2351ed")
+		(property "Reference" "#FLG03"
+			(at 538.48 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 538.48 349.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 538.48 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 538.48 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 538.48 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e6b20e38-dbf7-46fe-8923-14a2d3d47a3e")
+		)
+		(instances
+			(project "Mixer_circuit"
+				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
+					(reference "#FLG03")
 					(unit 1)
 				)
 			)
@@ -17405,7 +17838,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 144.78 309.8801 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17427,7 +17860,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 147.32 311.15 0)
 			(hide yes)
 			(show_name no)
@@ -17438,7 +17871,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 147.32 311.15 0)
 			(hide yes)
 			(show_name no)
@@ -19360,7 +19793,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 445.77 146.0501 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19382,7 +19815,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 448.31 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -19393,7 +19826,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 448.31 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -19681,7 +20114,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 412.75 379.73 0)
+		(at 405.13 386.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19692,7 +20125,7 @@
 		(fields_autoplaced yes)
 		(uuid "422d7ea7-2190-450a-93ae-4d75fa3ae125")
 		(property "Reference" "R54"
-			(at 415.29 378.4599 0)
+			(at 407.67 384.8099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19703,7 +20136,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 415.29 380.9999 0)
+			(at 407.67 387.3499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19714,7 +20147,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 413.766 379.984 90)
+			(at 406.146 386.334 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19725,7 +20158,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C2907042.html?s_z=n_q_t_Resistor"
-			(at 412.75 379.73 0)
+			(at 405.13 386.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19736,7 +20169,7 @@
 			)
 		)
 		(property "Description" "LCSC:C2907042"
-			(at 412.75 379.73 0)
+			(at 405.13 386.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20448,6 +20881,160 @@
 			(project "Mixer_circuit"
 				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
 					(reference "D3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 508 353.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "48cb5f46-5be6-471d-9cf9-6163c1e7c819")
+		(property "Reference" "#PWR087"
+			(at 508 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VCC"
+			(at 508 349.504 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 508 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 508 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 508 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0b69bbd8-118d-421b-befe-fccef547db30")
+		)
+		(instances
+			(project "Mixer_circuit"
+				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
+					(reference "#PWR087")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VSS")
+		(at 523.24 360.68 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4a1b0d4c-4df0-4037-84c8-1f5e9cad1a25")
+		(property "Reference" "#PWR088"
+			(at 523.24 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VSS"
+			(at 523.24 364.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 523.24 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 523.24 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VSS\""
+			(at 523.24 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a948cda5-1edd-44f4-ab8b-9a3f5bb69af9")
+		)
+		(instances
+			(project "Mixer_circuit"
+				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -21745,7 +22332,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 205.74 344.1701 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21767,7 +22354,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 208.28 345.44 0)
 			(hide yes)
 			(show_name no)
@@ -21778,7 +22365,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 208.28 345.44 0)
 			(hide yes)
 			(show_name no)
@@ -23347,6 +23934,95 @@
 		)
 	)
 	(symbol
+		(lib_id "Amplifier_Operational:LM321")
+		(at 415.29 369.57 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "618151dd-f81e-4f93-ad6a-9d0821f35297")
+		(property "Reference" "U14"
+			(at 425.45 363.1498 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM321"
+			(at 425.45 365.6898 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+			(at 415.29 369.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C457686.html"
+			(at 415.29 369.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Low Power Single Operational Amplifier, SOT-23-5, LCSC:C457686"
+			(at 415.29 369.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "f0aa3fd2-189f-44e2-8b64-bba9ddf3db63")
+		)
+		(pin "4"
+			(uuid "ebbc6674-0f79-4dc6-a834-53c660b89f23")
+		)
+		(pin "5"
+			(uuid "b94bb22d-a8a2-4480-9d8f-e34749afabeb")
+		)
+		(pin "1"
+			(uuid "a8f1cb92-f2d6-42e3-a656-99a85317f517")
+		)
+		(pin "2"
+			(uuid "ad196c51-cb66-4f8f-b4c8-d252da1b6cb9")
+		)
+		(instances
+			(project "Mixer_circuit"
+				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
+					(reference "U14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_US")
 		(at 147.32 349.25 0)
 		(mirror x)
@@ -23369,7 +24045,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 144.78 347.9801 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23391,7 +24067,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 147.32 349.25 0)
 			(hide yes)
 			(show_name no)
@@ -23402,7 +24078,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 147.32 349.25 0)
 			(hide yes)
 			(show_name no)
@@ -23512,7 +24188,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 412.75 346.71 0)
+		(at 405.13 353.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23523,7 +24199,7 @@
 		(fields_autoplaced yes)
 		(uuid "63d53dab-4999-4650-8d02-7e865013b7d1")
 		(property "Reference" "R53"
-			(at 415.29 345.4399 0)
+			(at 407.67 351.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23534,7 +24210,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 415.29 347.9799 0)
+			(at 407.67 354.3299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23545,7 +24221,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 413.766 346.964 90)
+			(at 406.146 353.314 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23556,7 +24232,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C2907042.html?s_z=n_q_t_Resistor"
-			(at 412.75 346.71 0)
+			(at 405.13 353.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23567,7 +24243,7 @@
 			)
 		)
 		(property "Description" "LCSC:C2907042"
-			(at 412.75 346.71 0)
+			(at 405.13 353.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24263,6 +24939,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 508 360.68 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "68010bbc-128d-474f-894c-161892dbd39d")
+		(property "Reference" "#FLG01"
+			(at 508 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 508 364.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 508 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 508 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 508 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0eb03d8c-75a0-4676-8cce-258665aa7b43")
+		)
+		(instances
+			(project "Mixer_circuit"
+				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
+					(reference "#FLG01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_US")
 		(at 77.47 299.72 90)
 		(mirror x)
@@ -24603,7 +25356,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 205.74 146.0501 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24625,7 +25378,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 208.28 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -24636,7 +25389,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 208.28 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -24685,7 +25438,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 384.81 111.7601 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24707,7 +25460,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 387.35 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -24718,7 +25471,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 387.35 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -24746,7 +25499,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 402.59 379.73 0)
+		(at 394.97 386.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24757,7 +25510,7 @@
 		(fields_autoplaced yes)
 		(uuid "6a7d3919-cd45-4d92-96fe-87fa2badd1db")
 		(property "Reference" "C19"
-			(at 406.4 378.4599 0)
+			(at 398.78 384.8099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24768,7 +25521,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 406.4 380.9999 0)
+			(at 398.78 387.3499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24779,7 +25532,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 403.5552 383.54 0)
+			(at 395.9352 389.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24790,7 +25543,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C22367830.html?s_z=n_q_t_capacitor"
-			(at 402.59 379.73 0)
+			(at 394.97 386.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24801,7 +25554,7 @@
 			)
 		)
 		(property "Description" "10uF 50V X5R capacitor LCSC:C22367830"
-			(at 402.59 379.73 0)
+			(at 394.97 386.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26408,6 +27161,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 523.24 353.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7c1b48bb-fd8b-417a-9e70-f7f28b657925")
+		(property "Reference" "#FLG02"
+			(at 523.24 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 523.24 349.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 523.24 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 523.24 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 523.24 353.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "26441d53-e676-4f91-92e8-4c645d5a9a67")
+		)
+		(instances
+			(project "Mixer_circuit"
+				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
+					(reference "#FLG02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Amplifier_Operational:NE5532")
 		(at 370.84 311.15 0)
 		(unit 3)
@@ -27635,7 +28465,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 144.78 149.8601 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27657,7 +28487,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 147.32 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -27668,7 +28498,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 147.32 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -28252,7 +29082,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 144.78 111.7601 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28274,7 +29104,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 147.32 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -28285,7 +29115,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 147.32 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -28470,7 +29300,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_BJT:BCX53")
-		(at 427.99 373.38 0)
+		(at 436.88 379.73 0)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -28481,7 +29311,7 @@
 		(dnp no)
 		(uuid "8f339923-001d-4768-9f91-3f0015e5445d")
 		(property "Reference" "Q12"
-			(at 433.07 374.6501 0)
+			(at 441.96 381.0001 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28492,7 +29322,7 @@
 			)
 		)
 		(property "Value" "BCX53"
-			(at 433.07 372.1101 0)
+			(at 441.96 378.4601 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28503,7 +29333,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
-			(at 433.07 371.475 0)
+			(at 441.96 377.825 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28516,7 +29346,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C47787.html?s_z=n_q_bcx53"
-			(at 427.99 373.38 0)
+			(at 436.88 379.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28528,7 +29358,7 @@
 			)
 		)
 		(property "Description" "1A Ic, 80V Vce, PNP Medium Power Transistor, SOT-89 LCSC:C47787"
-			(at 427.99 373.38 0)
+			(at 436.88 379.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28793,7 +29623,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 402.59 346.71 0)
+		(at 394.97 353.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -28804,7 +29634,7 @@
 		(fields_autoplaced yes)
 		(uuid "923e9e30-47e5-4e02-bb56-a868c8d56c93")
 		(property "Reference" "C18"
-			(at 406.4 345.4399 0)
+			(at 398.78 351.7899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28815,7 +29645,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 406.4 347.9799 0)
+			(at 398.78 354.3299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28826,7 +29656,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 403.5552 350.52 0)
+			(at 395.9352 356.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28837,7 +29667,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C22367830.html?s_z=n_q_t_capacitor"
-			(at 402.59 346.71 0)
+			(at 394.97 353.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28848,7 +29678,7 @@
 			)
 		)
 		(property "Description" "10uF 50V X5R capacitor LCSC:C22367830"
-			(at 402.59 346.71 0)
+			(at 394.97 353.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29217,7 +30047,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 430.53 337.82 0)
+		(at 439.42 344.17 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29228,7 +30058,7 @@
 		(fields_autoplaced yes)
 		(uuid "95a2e5fc-66f4-494d-824f-93611053a5fa")
 		(property "Reference" "#PWR051"
-			(at 430.53 341.63 0)
+			(at 439.42 347.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29239,7 +30069,7 @@
 			)
 		)
 		(property "Value" "VCC"
-			(at 430.53 332.74 0)
+			(at 439.42 339.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29249,7 +30079,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 430.53 337.82 0)
+			(at 439.42 344.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29260,7 +30090,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 430.53 337.82 0)
+			(at 439.42 344.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29271,7 +30101,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 430.53 337.82 0)
+			(at 439.42 344.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -29444,6 +30274,83 @@
 			(project "Mixer_circuit"
 				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
 					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 538.48 360.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9829ecd3-260c-4993-ad29-2c8875cf2a3c")
+		(property "Reference" "#PWR089"
+			(at 538.48 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 538.48 365.506 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 538.48 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 538.48 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 538.48 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d8c62f71-9ead-4d2b-8b72-91ba999fcd74")
+		)
+		(instances
+			(project "Mixer_circuit"
+				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -31873,7 +32780,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 384.81 149.8601 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31895,7 +32802,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 387.35 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -31906,7 +32813,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 387.35 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -32203,7 +33110,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 205.74 382.2701 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -32225,7 +33132,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 208.28 383.54 0)
 			(hide yes)
 			(show_name no)
@@ -32236,7 +33143,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 208.28 383.54 0)
 			(hide yes)
 			(show_name no)
@@ -33816,7 +34723,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 458.47 365.76 0)
+		(at 467.36 372.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -33827,7 +34734,7 @@
 		(fields_autoplaced yes)
 		(uuid "c6b5ebec-585e-4b25-88d7-3e19b6ee174a")
 		(property "Reference" "#PWR055"
-			(at 458.47 372.11 0)
+			(at 467.36 378.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33838,7 +34745,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 458.47 370.84 0)
+			(at 467.36 377.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -33848,7 +34755,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 458.47 365.76 0)
+			(at 467.36 372.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33859,7 +34766,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 458.47 365.76 0)
+			(at 467.36 372.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33870,7 +34777,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 458.47 365.76 0)
+			(at 467.36 372.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36059,7 +36966,7 @@
 	)
 	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 452.12 363.22 0)
+		(at 461.01 369.57 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -36069,7 +36976,7 @@
 		(dnp no)
 		(uuid "e27695ed-8b5a-4191-a6ed-d02b168b3b77")
 		(property "Reference" "JP1"
-			(at 452.12 358.394 0)
+			(at 461.01 364.744 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36079,7 +36986,7 @@
 			)
 		)
 		(property "Value" "DualSupply"
-			(at 452.12 360.934 0)
+			(at 461.01 367.284 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36089,7 +36996,7 @@
 			)
 		)
 		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 452.12 363.22 0)
+			(at 461.01 369.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36100,7 +37007,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 452.12 363.22 0)
+			(at 461.01 369.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36111,7 +37018,7 @@
 			)
 		)
 		(property "Description" "Solder Jumper, 2-pole, open"
-			(at 452.12 363.22 0)
+			(at 461.01 369.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37143,7 +38050,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "4.7k"
 			(at 205.74 184.1501 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -37165,7 +38072,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C98220.html?s_z=s_q_t_RESISTOR"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C23162.html"
 			(at 208.28 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -37176,7 +38083,7 @@
 				)
 			)
 		)
-		(property "Description" "LCSC:C98220"
+		(property "Description" "LCSC:C23162"
 			(at 208.28 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -38915,507 +39822,4 @@
 		)
 	)
 	(embedded_fonts no)
-
-	(text "Power flags (ERC)"
-		(exclude_from_sim no)
-		(at 523.24 344.17 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "9417ccf7-0d33-4b25-843b-f5d9dfe5ce2a")
-	)
-	(wire
-		(pts
-			(xy 508 353.06) (xy 508 360.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "98c98202-ed7a-446d-ad14-c0ceede06cb6")
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 508 353.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "48cb5f46-5be6-471d-9cf9-6163c1e7c819")
-		(property "Reference" "#PWR087"
-			(at 508 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VCC"
-			(at 508 349.504 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 508 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 508 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 508 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0b69bbd8-118d-421b-befe-fccef547db30")
-		)
-		(instances
-			(project "Mixer_circuit"
-				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
-					(reference "#PWR087")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 508 360.68 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "68010bbc-128d-474f-894c-161892dbd39d")
-		(property "Reference" "#FLG01"
-			(at 508 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 508 364.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 508 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 508 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 508 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0eb03d8c-75a0-4676-8cce-258665aa7b43")
-		)
-		(instances
-			(project "Mixer_circuit"
-				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
-					(reference "#FLG01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 523.24 353.06) (xy 523.24 360.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79b5e543-4720-4e2b-bb98-2ede20a589fc")
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 523.24 353.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7c1b48bb-fd8b-417a-9e70-f7f28b657925")
-		(property "Reference" "#FLG02"
-			(at 523.24 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 523.24 349.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 523.24 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 523.24 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 523.24 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "26441d53-e676-4f91-92e8-4c645d5a9a67")
-		)
-		(instances
-			(project "Mixer_circuit"
-				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
-					(reference "#FLG02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VSS")
-		(at 523.24 360.68 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4a1b0d4c-4df0-4037-84c8-1f5e9cad1a25")
-		(property "Reference" "#PWR088"
-			(at 523.24 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VSS"
-			(at 523.24 364.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 523.24 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 523.24 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VSS\""
-			(at 523.24 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a948cda5-1edd-44f4-ab8b-9a3f5bb69af9")
-		)
-		(instances
-			(project "Mixer_circuit"
-				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
-					(reference "#PWR088")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 538.48 353.06) (xy 538.48 360.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "16ebaba8-bb45-4a0d-acbf-147b8f3fbd7a")
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 538.48 353.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "24956f24-de73-482a-bb93-4c2d1e2351ed")
-		(property "Reference" "#FLG03"
-			(at 538.48 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 538.48 349.25 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 538.48 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 538.48 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 538.48 353.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e6b20e38-dbf7-46fe-8923-14a2d3d47a3e")
-		)
-		(instances
-			(project "Mixer_circuit"
-				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
-					(reference "#FLG03")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 538.48 360.68 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9829ecd3-260c-4993-ad29-2c8875cf2a3c")
-		(property "Reference" "#PWR089"
-			(at 538.48 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 538.48 365.506 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 538.48 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 538.48 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 538.48 360.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d8c62f71-9ead-4d2b-8b72-91ba999fcd74")
-		)
-		(instances
-			(project "Mixer_circuit"
-				(path "/524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
-					(reference "#PWR089")
-					(unit 1)
-				)
-			)
-		)
-	)
 )

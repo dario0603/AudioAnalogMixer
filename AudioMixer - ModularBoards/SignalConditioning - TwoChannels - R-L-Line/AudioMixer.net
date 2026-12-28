@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\posta\\Desktop\\KiCad files\\AudioAnalogMixer\\AudioMixer - ModularBoards\\SignalConditioning - TwoChannels - R-L-Line\\AudioMixer.kicad_sch")
-		(date "2026-12-24T02:32:22")
+		(date "2026-12-28T01:11:18")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -1360,6 +1360,69 @@
 			)
 		)
 		(comp
+			(ref "U10")
+			(value "LM321")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(datasheet "https://www.lcsc.com/product-detail/C457686.html")
+			(description "Low Power Single Operational Amplifier, SOT-23-5, LCSC:C457686")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C457686.html")
+				(field
+					(name "Description") "Low Power Single Operational Amplifier, SOT-23-5, LCSC:C457686")
+			)
+			(libsource
+				(lib "Amplifier_Operational")
+				(part "LM321")
+				(description "Low Power Single Operational Amplifier, SOT-23-5")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power supply")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Power_supply.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "single opamp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/Power supply/")
+				(tstamps "/e69e28f4-a11d-4830-a1ad-f85000608ac0/")
+			)
+			(tstamps "5f46951c-d46d-45db-a158-086fc1ff99f3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "C4")
 			(value "10u")
 			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
@@ -2117,17 +2180,17 @@
 		)
 		(comp
 			(ref "D4")
-			(value "1SMA4740A")
+			(value "1SMA4742A")
 			(footprint "Diode_SMD:D_SMA")
-			(datasheet "https://www.lcsc.com/product-detail/C173486.html")
-			(description "1W Zener Diode, 10V, SMA, LCSC:C173486")
+			(datasheet "https://www.lcsc.com/product-detail/C173481.html")
+			(description "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			(fields
 				(field
 					(name "Footprint") "Diode_SMD:D_SMA")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C173486.html")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C173481.html")
 				(field
-					(name "Description") "1W Zener Diode, 10V, SMA, LCSC:C173486")
+					(name "Description") "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			)
 			(libsource
 				(lib "Diode")
@@ -2171,17 +2234,17 @@
 		)
 		(comp
 			(ref "D5")
-			(value "1SMA4740A")
+			(value "1SMA4742A")
 			(footprint "Diode_SMD:D_SMA")
-			(datasheet "https://www.lcsc.com/product-detail/C173486.html")
-			(description "1W Zener Diode, 10V, SMA, LCSC:C173486")
+			(datasheet "https://www.lcsc.com/product-detail/C173481.html")
+			(description "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			(fields
 				(field
 					(name "Footprint") "Diode_SMD:D_SMA")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C173486.html")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C173481.html")
 				(field
-					(name "Description") "1W Zener Diode, 10V, SMA, LCSC:C173486")
+					(name "Description") "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			)
 			(libsource
 				(lib "Diode")
@@ -2225,17 +2288,17 @@
 		)
 		(comp
 			(ref "D6")
-			(value "1SMA4740A")
+			(value "1SMA4742A")
 			(footprint "Diode_SMD:D_SMA")
-			(datasheet "https://www.lcsc.com/product-detail/C173486.html")
-			(description "1W Zener Diode, 10V, SMA, LCSC:C173486")
+			(datasheet "https://www.lcsc.com/product-detail/C173481.html")
+			(description "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			(fields
 				(field
 					(name "Footprint") "Diode_SMD:D_SMA")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C173486.html")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C173481.html")
 				(field
-					(name "Description") "1W Zener Diode, 10V, SMA, LCSC:C173486")
+					(name "Description") "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			)
 			(libsource
 				(lib "Diode")
@@ -2279,17 +2342,17 @@
 		)
 		(comp
 			(ref "D7")
-			(value "1SMA4740A")
+			(value "1SMA4742A")
 			(footprint "Diode_SMD:D_SMA")
-			(datasheet "https://www.lcsc.com/product-detail/C173486.html")
-			(description "1W Zener Diode, 10V, SMA, LCSC:C173486")
+			(datasheet "https://www.lcsc.com/product-detail/C173481.html")
+			(description "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			(fields
 				(field
 					(name "Footprint") "Diode_SMD:D_SMA")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C173486.html")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C173481.html")
 				(field
-					(name "Description") "1W Zener Diode, 10V, SMA, LCSC:C173486")
+					(name "Description") "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			)
 			(libsource
 				(lib "Diode")
@@ -2333,17 +2396,17 @@
 		)
 		(comp
 			(ref "D8")
-			(value "1SMA4740A")
+			(value "1SMA4742A")
 			(footprint "Diode_SMD:D_SMA")
-			(datasheet "https://www.lcsc.com/product-detail/C173486.html")
-			(description "1W Zener Diode, 10V, SMA, LCSC:C173486")
+			(datasheet "https://www.lcsc.com/product-detail/C173481.html")
+			(description "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			(fields
 				(field
 					(name "Footprint") "Diode_SMD:D_SMA")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C173486.html")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C173481.html")
 				(field
-					(name "Description") "1W Zener Diode, 10V, SMA, LCSC:C173486")
+					(name "Description") "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			)
 			(libsource
 				(lib "Diode")
@@ -2387,17 +2450,17 @@
 		)
 		(comp
 			(ref "D9")
-			(value "1SMA4740A")
+			(value "1SMA4742A")
 			(footprint "Diode_SMD:D_SMA")
-			(datasheet "https://www.lcsc.com/product-detail/C173486.html")
-			(description "1W Zener Diode, 10V, SMA, LCSC:C173486")
+			(datasheet "https://www.lcsc.com/product-detail/C173481.html")
+			(description "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			(fields
 				(field
 					(name "Footprint") "Diode_SMD:D_SMA")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C173486.html")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C173481.html")
 				(field
-					(name "Description") "1W Zener Diode, 10V, SMA, LCSC:C173486")
+					(name "Description") "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			)
 			(libsource
 				(lib "Diode")
@@ -2441,17 +2504,17 @@
 		)
 		(comp
 			(ref "D10")
-			(value "1SMA4740A")
+			(value "1SMA4742A")
 			(footprint "Diode_SMD:D_SMA")
-			(datasheet "https://www.lcsc.com/product-detail/C173486.html")
-			(description "1W Zener Diode, 10V, SMA, LCSC:C173486")
+			(datasheet "https://www.lcsc.com/product-detail/C173481.html")
+			(description "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			(fields
 				(field
 					(name "Footprint") "Diode_SMD:D_SMA")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C173486.html")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C173481.html")
 				(field
-					(name "Description") "1W Zener Diode, 10V, SMA, LCSC:C173486")
+					(name "Description") "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			)
 			(libsource
 				(lib "Diode")
@@ -2495,17 +2558,17 @@
 		)
 		(comp
 			(ref "D11")
-			(value "1SMA4740A")
+			(value "1SMA4742A")
 			(footprint "Diode_SMD:D_SMA")
-			(datasheet "https://www.lcsc.com/product-detail/C173486.html")
-			(description "1W Zener Diode, 10V, SMA, LCSC:C173486")
+			(datasheet "https://www.lcsc.com/product-detail/C173481.html")
+			(description "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			(fields
 				(field
 					(name "Footprint") "Diode_SMD:D_SMA")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C173486.html")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C173481.html")
 				(field
-					(name "Description") "1W Zener Diode, 10V, SMA, LCSC:C173486")
+					(name "Description") "1W Zener Diode, 12V, SMA, LCSC:C173481")
 			)
 			(libsource
 				(lib "Diode")
@@ -9012,7 +9075,7 @@
 				(names "/Level and FXSend/")
 				(tstamps "/fb6a4863-343b-4eba-b1af-661547f4a9e8/")
 			)
-			(tstamps "d38f754e-6a88-44e6-909a-ed287c2d1b39" "e3846667-aa3f-45bb-bdfc-200e66dc6505"
+			(tstamps "e3846667-aa3f-45bb-bdfc-200e66dc6505" "d38f754e-6a88-44e6-909a-ed287c2d1b39"
 				"6982e822-a2aa-499d-a905-55019c59e131"
 			)
 			(units
@@ -9061,6 +9124,54 @@
 	(groups)
 	(variants)
 	(libparts
+		(libpart
+			(lib "Amplifier_Operational")
+			(part "LM321")
+			(description "Low Power Single Operational Amplifier, SOT-23-5")
+			(docs "http://www.ti.com/lit/ds/symlink/lm321.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LM321")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/lm321.pdf")
+				(field
+					(name "Description") "Low Power Single Operational Amplifier, SOT-23-5")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "V-")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "-")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "V+")
+					(type "power_in")
+				)
+			)
+		)
 		(libpart
 			(lib "Amplifier_Operational")
 			(part "NE5532")
@@ -9703,6 +9814,12 @@
 				(pin "3")
 				(pinfunction "E_3")
 				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "3")
+				(pinfunction "-_3")
+				(pintype "input")
 			)
 		)
 		(net
@@ -10912,16 +11029,6 @@
 			(name "Net-(Q11-B)")
 			(class "Default")
 			(node
-				(ref "C44")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C45")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "Q11")
 				(pin "1")
 				(pinfunction "B_1")
@@ -10934,14 +11041,9 @@
 				(pintype "input")
 			)
 			(node
-				(ref "R62")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R63")
-				(pin "1")
-				(pintype "passive")
+				(ref "U10")
+				(pin "4")
+				(pintype "output")
 			)
 		)
 		(net
@@ -11896,6 +11998,37 @@
 		)
 		(net
 			(code "92")
+			(name "Net-(U10-+)")
+			(class "Default")
+			(node
+				(ref "C44")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C45")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R62")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R63")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "93")
 			(name "Tone_L")
 			(class "Default")
 			(node
@@ -11926,7 +12059,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "94")
 			(name "Tone_R")
 			(class "Default")
 			(node
@@ -11957,7 +12090,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "95")
 			(name "Tone_out_L")
 			(class "Default")
 			(node
@@ -11974,7 +12107,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "96")
 			(name "Tone_out_R")
 			(class "Default")
 			(node
@@ -11991,7 +12124,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "97")
 			(name "VCC")
 			(class "Default")
 			(node
@@ -12084,6 +12217,12 @@
 				(pintype "power_in")
 			)
 			(node
+				(ref "U10")
+				(pin "5")
+				(pinfunction "V+_5")
+				(pintype "power_in")
+			)
+			(node
 				(ref "U2")
 				(pin "8")
 				(pinfunction "V+_8")
@@ -12133,7 +12272,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "98")
 			(name "VSS")
 			(class "Default")
 			(node
@@ -12223,6 +12362,12 @@
 				(ref "U1")
 				(pin "4")
 				(pinfunction "V-_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U10")
+				(pin "2")
+				(pinfunction "V-_2")
 				(pintype "power_in")
 			)
 			(node

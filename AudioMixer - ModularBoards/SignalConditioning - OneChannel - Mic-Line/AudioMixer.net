@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\posta\\Desktop\\KiCad files\\AudioAnalogMixer\\AudioMixer - ModularBoards\\SignalConditioning - OneChannel - Mic-Line\\AudioMixer.kicad_sch")
-		(date "2026-12-24T03:00:59")
+		(date "2026-12-28T01:10:28")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
@@ -1354,6 +1354,69 @@
 						)
 						(pin
 							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "LM321")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(datasheet "https://www.lcsc.com/product-detail/C457686.html")
+			(description "Low Power Single Operational Amplifier, SOT-23-5, LCSC:C457686")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C457686.html")
+				(field
+					(name "Description") "Low Power Single Operational Amplifier, SOT-23-5, LCSC:C457686")
+			)
+			(libsource
+				(lib "Amplifier_Operational")
+				(part "LM321")
+				(description "Low Power Single Operational Amplifier, SOT-23-5")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power supply")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Power_supply.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "single opamp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/Power supply/")
+				(tstamps "/e69e28f4-a11d-4830-a1ad-f85000608ac0/")
+			)
+			(tstamps "8a2b16f7-c2be-4f9f-b928-a8ad7d05a262")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
 						)
 					)
 				)
@@ -5559,17 +5622,17 @@
 		)
 		(comp
 			(ref "C23")
-			(value "220n")
+			(value "470n")
 			(footprint "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder")
-			(datasheet "https://www.lcsc.com/product-detail/C64705.html?s_z=n_q_t_capacitor")
-			(description "LCSC:C64705")
+			(datasheet "https://www.lcsc.com/product-detail/C1623.html")
+			(description "LCSC:C1623")
 			(fields
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C64705.html?s_z=n_q_t_capacitor")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C1623.html")
 				(field
-					(name "Description") "LCSC:C64705")
+					(name "Description") "LCSC:C1623")
 			)
 			(libsource
 				(lib "Device")
@@ -6165,22 +6228,22 @@
 		)
 		(comp
 			(ref "Q1")
-			(value "BC817")
+			(value "MMBTA14")
 			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(datasheet "https://www.lcsc.com/product-detail/C52801.html?s_z=s_q_t_NPN")
-			(description "0.8A Ic, 45V Vce, NPN Transistor, SOT-23, LCSC:C52801")
+			(datasheet "https://www.lcsc.com/product-detail/C232604.html")
+			(description "Darlington NPN, 300mA Ic, 30V Vce, hFE 20000, SOT-23, onsemi MMBTA14LT1G, LCSC:C232604")
 			(fields
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C52801.html?s_z=s_q_t_NPN")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C232604.html")
 				(field
-					(name "Description") "0.8A Ic, 45V Vce, NPN Transistor, SOT-23, LCSC:C52801")
+					(name "Description") "Darlington NPN, 300mA Ic, 30V Vce, hFE 20000, SOT-23, onsemi MMBTA14LT1G, LCSC:C232604")
 			)
 			(libsource
 				(lib "Transistor_BJT")
-				(part "BC817")
-				(description "0.8A Ic, 45V Vce, NPN Transistor, SOT-23")
+				(part "Q_NPN_Darlington_BEC")
+				(description "NPN Darlington transistor, base/emitter/collector")
 			)
 			(property
 				(name "Sheetname")
@@ -6192,11 +6255,7 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "NPN Transistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SOT?23*")
+				(value "BJT")
 			)
 			(sheetpath
 				(names "/3 band equalizer/")
@@ -6978,17 +7037,17 @@
 		)
 		(comp
 			(ref "R50")
-			(value "47k")
+			(value "3.3M")
 			(footprint "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
-			(datasheet "https://www.lcsc.com/product-detail/C2907042.html?s_z=n_q_t_Resistor")
-			(description "LCSC:C2907042")
+			(datasheet "https://www.lcsc.com/product-detail/C26096.html")
+			(description "LCSC:C26096")
 			(fields
 				(field
 					(name "Footprint") "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder")
 				(field
-					(name "Datasheet") "https://www.lcsc.com/product-detail/C2907042.html?s_z=n_q_t_Resistor")
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C26096.html")
 				(field
-					(name "Description") "LCSC:C2907042")
+					(name "Description") "LCSC:C26096")
 			)
 			(libsource
 				(lib "Device")
@@ -8941,6 +9000,54 @@
 	(libparts
 		(libpart
 			(lib "Amplifier_Operational")
+			(part "LM321")
+			(description "Low Power Single Operational Amplifier, SOT-23-5")
+			(docs "http://www.ti.com/lit/ds/symlink/lm321.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LM321")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/lm321.pdf")
+				(field
+					(name "Description") "Low Power Single Operational Amplifier, SOT-23-5")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "V-")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "-")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "V+")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Amplifier_Operational")
 			(part "NE5532")
 			(description "Dual Low-Noise Operational Amplifiers, DIP-8/SOIC-8")
 			(docs "http://www.ti.com/lit/ds/symlink/ne5532.pdf")
@@ -9583,44 +9690,6 @@
 		)
 		(libpart
 			(lib "Transistor_BJT")
-			(part "BC817")
-			(description "0.8A Ic, 45V Vce, NPN Transistor, SOT-23")
-			(docs "https://www.onsemi.com/pub/Collateral/BC818-D.pdf")
-			(footprints
-				(fp "SOT?23*")
-			)
-			(fields
-				(field
-					(name "Reference") "Q")
-				(field
-					(name "Value") "BC817")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet") "https://www.onsemi.com/pub/Collateral/BC818-D.pdf")
-				(field
-					(name "Description") "0.8A Ic, 45V Vce, NPN Transistor, SOT-23")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "B")
-					(type "input")
-				)
-				(pin
-					(num "2")
-					(name "E")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "C")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Transistor_BJT")
 			(part "BCX53")
 			(description "1A Ic, 80V Vce, PNP Medium Power Transistor, SOT-89")
 			(docs "http://www.infineon.com/dgdl/bcx51_bcx52_bcx53.pdf")
@@ -9691,6 +9760,42 @@
 				(pin
 					(num "3")
 					(name "E")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_BJT")
+			(part "Q_NPN_Darlington_BEC")
+			(description "NPN Darlington transistor, base/emitter/collector")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Q_NPN_Darlington_BEC")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "NPN Darlington transistor, base/emitter/collector")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "B")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "E")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C")
 					(type "passive")
 				)
 			)
@@ -9789,6 +9894,12 @@
 				(pin "3")
 				(pinfunction "E_3")
 				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "-_3")
+				(pintype "input")
 			)
 		)
 		(net
@@ -10957,16 +11068,6 @@
 			(name "Net-(Q11-B)")
 			(class "Signal,Default")
 			(node
-				(ref "C35")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C36")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "Q11")
 				(pin "1")
 				(pinfunction "B_1")
@@ -10979,14 +11080,9 @@
 				(pintype "input")
 			)
 			(node
-				(ref "R60")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R61")
-				(pin "1")
-				(pintype "passive")
+				(ref "U8")
+				(pin "4")
+				(pintype "output")
 			)
 		)
 		(net
@@ -11772,6 +11868,37 @@
 		)
 		(net
 			(code "79")
+			(name "Net-(U8-+)")
+			(class "Signal,Default")
+			(node
+				(ref "C35")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C36")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R60")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R61")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "80")
 			(name "Tone")
 			(class "Signal,Default")
 			(node
@@ -11802,7 +11929,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "81")
 			(name "Tone_L")
 			(class "Signal,Default")
 			(node
@@ -11824,7 +11951,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "82")
 			(name "Tone_R")
 			(class "Signal,Default")
 			(node
@@ -11846,7 +11973,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "83")
 			(name "VCC")
 			(class "Power,Default")
 			(node
@@ -11979,9 +12106,15 @@
 				(pinfunction "V+_8")
 				(pintype "power_in")
 			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "V+_5")
+				(pintype "power_in")
+			)
 		)
 		(net
-			(code "83")
+			(code "84")
 			(name "VSS")
 			(class "Power,Default")
 			(node
@@ -12126,9 +12259,15 @@
 				(pinfunction "V-_4")
 				(pintype "power_in")
 			)
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "V-_2")
+				(pintype "power_in")
+			)
 		)
 		(net
-			(code "84")
+			(code "85")
 			(name "unconnected-(D12-NC-Pad2)")
 			(class "Default")
 			(node
@@ -12139,7 +12278,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "86")
 			(name "unconnected-(D13-NC-Pad2)")
 			(class "Default")
 			(node
