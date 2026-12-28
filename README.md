@@ -3,7 +3,7 @@
 <p align="left">
   <img src="https://img.shields.io/badge/KiCad-PCB%20Design-314CB0?style=flat&logo=kicad&logoColor=white" alt="KiCad"/>
   <img src="https://img.shields.io/badge/LTspice-Simulation-blue?style=flat" alt="LTspice"/>
-  <img src="https://img.shields.io/badge/Status-Rev.%202%20in%20progress-yellow?style=flat" alt="Status: Rev. 2 in progress"/>
+  <img src="https://img.shields.io/badge/Status-Work%20in%20Progress-orange?style=flat" alt="Work in Progress"/>
   <img src="https://img.shields.io/badge/Testing-Not%20Tested-lightgrey?style=flat" alt="Not Tested"/>
 </p>
 
@@ -36,6 +36,8 @@ The signal-conditioning section includes:
 
 The microphone/line preamplifier circuit provides input signal conditioning and amplification for low-level microphone signals and line-level audio sources. It is designed to adapt different input signal levels to the following stages of the mixer, ensuring proper signal amplification and compatibility with the audio processing circuitry.
 
+The diagram shows the XLR path of the single-channel board. The line path uses the same amplifier, with an input attenuation pad, 22 µF coupling capacitors and 47 kΩ bias resistors.
+
 ![Microphone and line amplifier](img/mic-line-amplifier.png)
 
 ### 2. Three-Band Equalizer
@@ -62,11 +64,19 @@ The comparator circuit is simulated separately so that its threshold and hold ti
 
 ### 5. Power Supply Rail Splitter
 
-When the board is powered from a single supply, the R60/R61 47 kΩ divider sets the reference at half the supply voltage. An LM321 op-amp (U8) compares the virtual ground with this reference and drives Q11 (BCX56) and Q12 (BCX53) as complementary emitter followers. Feedback is taken from the virtual ground itself, so it stays at mid-supply regardless of the load imbalance. With a dual supply, jumper JP9 ties the virtual ground to the power ground.
+All three boards include the same rail splitter. When a board is powered from a single supply, a 47 kΩ / 47 kΩ divider sets the reference at half the supply voltage. An LM321 op-amp compares the virtual ground with this reference and drives Q11 (BCX56) and Q12 (BCX53) as complementary emitter followers. Feedback is taken from the virtual ground itself, so it stays at mid-supply regardless of the load imbalance. With a dual supply, the `DualSupply` jumper ties the virtual ground to the power ground.
+
+| Board | Op-amp | Divider | Jumper |
+|---|:---:|:---:|:---:|
+| Four-channel mixer | U14 | R53/R54 | JP1 |
+| Single-channel mic/line | U8 | R60/R61 | JP9 |
+| Two-channel line | U10 | R62/R63 | JP9 |
 
 ## Simulations
 
 Every simulation exports its traces as LTspice text files (`results/*.txt`). The graphs are generated from those files with [LTspice Universal Plotter](https://github.com/dario0603/LTspiceUniversalPlotter) (`txt_to_graph.py`), which saves them under `results/img` (PNG) and `results/pdf` (PDF).
+
+The preamplifier and equalizer simulations use the component values of the single-channel board. The two-channel board has a fixed-gain line preamplifier and a 10 kΩ feedback resistor in the equalizer output stage (20 kΩ on the single-channel board), so its gains are different.
 
 The Monte Carlo analyses are part of the main schematics. Set `tolR` (and `tolC` for the equalizer) to the component tolerance and enable the `.step param run 1 300 1` line. With the default value 0, the nominal circuit is simulated.
 
@@ -132,7 +142,7 @@ A 5 kHz, 30 mV differential sinusoidal signal is applied to the XLR preamplifier
 
 **Noise Analysis**
 
-The XLR and line preamplifiers are always summed at the output (R33/R34), so the output noise is the same whichever input is in use. The simulated output noise density at maximum gain gives 130 µVrms in the 20 Hz – 20 kHz band. Referred to the input, this is about 0.7 µVrms for the XLR input (45.6 dB gain). For the line input it is about 7 µVrms (25.4 dB gain).
+The XLR and line preamplifiers are always summed at the output (R34/R35 on the board), so the output noise is the same whichever input is in use. The simulated output noise density at maximum gain gives 130 µVrms in the 20 Hz – 20 kHz band. Referred to the input, this is about 0.7 µVrms for the XLR input (45.6 dB gain). For the line input it is about 7 µVrms (25.4 dB gain).
 
 ![Preamplifier output noise density (Gmax)](AudioMixer%20-%20LTSpice/Mic-Line%20amplifier/results/img/Preamplifier%20output%20noise%20density%20%28Gmax%29.png)
 
@@ -152,13 +162,13 @@ All four inputs are driven with a 1 Vpk, 5 kHz sine. The two outputs are 4 Vpk a
 
 **Monte Carlo AC Analysis**
 
-A 300-run Monte Carlo analysis with 1% resistors evaluates the gain spread of both outputs. With all four inputs driven, the gain is 12.0 dB ± 0.25 dB (σ = 0.09 dB) and the bandwidth is flat up to about 500 kHz.
+A 300-run Monte Carlo analysis with 1% resistors evaluates the gain spread of both outputs. With all four inputs driven, the gain is 12.0 dB ± 0.25 dB (σ = 0.09 dB) and the −3 dB bandwidth is about 580 kHz.
 
 ![Mixer Monte Carlo (300 runs)](AudioMixer%20-%20LTSpice/4ChannelMixer/results/img/Mixer%20Monte%20Carlo%20%28300%20runs%29.png)
 
 **Output Short-Circuit Test**
 
-With a 1 Ω load and the outputs driven into saturation, the output current is limited to about 220 mA peak. The base current that the 4.7 kΩ bias resistors can supply (about 3 mA) limits the drive. The current does not rise in proportion because the transistor gain drops at high collector current. The current flows through the BCX56 on the positive half-wave and the BCX53 on the negative one. Each bias resistor dissipates about 45 mW, within the 100 mW rating of the 0603 package.
+With a 1 Ω load and the outputs driven into saturation, the output current is limited to about 220 mA peak. The base current that the 4.7 kΩ bias resistors can supply (about 3 mA) limits the drive. The current does not rise in proportion because the transistor gain drops at high collector current. The current flows through the BCX56 on the positive half-wave and the BCX53 on the negative one. At rest, each bias resistor dissipates about 45 mW, within the 100 mW rating of the 0603 package.
 
 ![Mixer output short circuit (Rload 1 ohm)](AudioMixer%20-%20LTSpice/4ChannelMixer/results/img/Mixer%20output%20short%20circuit%20%28Rload%201%20ohm%29.png)
 
@@ -170,7 +180,7 @@ A single 1 ms pulse of +12 V, 0 V and −12 V is applied to the detector input. 
 
 ### 5. Power Supply Rail Splitter
 
-The board is supplied with a single 30 V supply, and the load on the virtual ground is swept by DC analysis from −500 mA to +500 mA. The op-amp loop holds the virtual ground at 15.000 V across the whole range. The BCX56 supplies the positive load current and the BCX53 sinks the negative one. The simulation uses the ADTL082 model from the LTspice library in place of the LM321 fitted on the board.
+The board is supplied with a single 30 V supply, and the load on the virtual ground is swept by DC analysis from −500 mA to +500 mA. The op-amp loop holds the virtual ground at 15.000 V across the whole range. The BCX56 supplies the positive load current and the BCX53 sinks the negative one. At 500 mA they need about 5 mA and 2 mA of base current from the op-amp. The simulation uses the ADTL082 model from the LTspice library in place of the LM321 fitted on the board.
 
 ![Rail splitter - DC load regulation](AudioMixer%20-%20LTSpice/PowerSupplySplitter/results/img/Rail%20splitter%20-%20DC%20load%20regulation.png)
 
