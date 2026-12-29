@@ -7935,7 +7935,7 @@
 				)
 			)
 		)
-		(property "Description" "1nF 50V X7R capacitor LCSC:C5137583"
+		(property "Description" "20pF 50V NP0 capacitor LCSC:C5137583"
 			(at 114.3 147.32 0)
 			(hide yes)
 			(show_name no)

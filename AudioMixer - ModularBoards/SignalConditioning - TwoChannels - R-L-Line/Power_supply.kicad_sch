@@ -3417,7 +3417,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C190967.html?s_z=n_q_t_capacitor"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C233109.html"
 			(at 86.36 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -3428,7 +3428,7 @@
 				)
 			)
 		)
-		(property "Description" "100uF 50V LCSC:C190967"
+		(property "Description" "100uF 63V LCSC:C233109"
 			(at 86.36 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6223,7 +6223,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C190967.html?s_z=n_q_t_capacitor"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C233109.html"
 			(at 73.66 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6234,7 +6234,7 @@
 				)
 			)
 		)
-		(property "Description" "100uF 50V LCSC:C190967"
+		(property "Description" "100uF 63V LCSC:C233109"
 			(at 73.66 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -7112,7 +7112,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C190967.html?s_z=n_q_t_capacitor"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C233109.html"
 			(at 68.58 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -7123,7 +7123,7 @@
 				)
 			)
 		)
-		(property "Description" "100uF 50V LCSC:C190967"
+		(property "Description" "100uF 63V LCSC:C233109"
 			(at 68.58 46.99 0)
 			(hide yes)
 			(show_name no)

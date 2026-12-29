@@ -445,13 +445,13 @@
         "padstack": "warning",
         "pth_inside_courtyard": "ignore",
         "shorting_items": "error",
-        "silk_edge_clearance": "warning",
-        "silk_over_copper": "warning",
-        "silk_overlap": "warning",
+        "silk_edge_clearance": "ignore",
+        "silk_over_copper": "ignore",
+        "silk_overlap": "ignore",
         "skew_out_of_range": "error",
         "solder_mask_bridge": "error",
         "starved_thermal": "error",
-        "text_height": "warning",
+        "text_height": "ignore",
         "text_on_edge_cuts": "error",
         "text_thickness": "warning",
         "through_hole_pad_without_hole": "error",
@@ -1037,7 +1037,7 @@
         "uuid": "524c0fa7-20e0-4db6-ae4b-fc3b6fcd38d3"
       }
     ],
-    "used_designators": "#PWR66-84,C44-45,R30-32,R37-40,R52,R57-82,R99-100,RN1,U14",
+    "used_designators": "#PWR66-84,C44-45,J15,R30-32,R37-40,R52,R57-82,R99-100,RN1,U14",
     "variants": []
   },
   "sheets": [

@@ -4549,6 +4549,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 306.07) (xy 238.76 311.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "039e0165-7b21-4d70-8b4c-f1fe28991494")
+	)
+	(wire
+		(pts
 			(xy 499.11 189.23) (xy 499.11 191.77)
 		)
 		(stroke
@@ -4959,6 +4969,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 107.95) (xy 238.76 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13753464-3862-4b78-a763-f4ccb7f9302a")
+	)
+	(wire
+		(pts
 			(xy 46.99 231.14) (xy 46.99 228.6)
 		)
 		(stroke
@@ -4976,26 +4996,6 @@
 			(type default)
 		)
 		(uuid "13c3ffad-ee5a-40b1-837e-b75d4bdc46ee")
-	)
-	(wire
-		(pts
-			(xy 238.76 107.95) (xy 261.62 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14546135-4e0e-4756-a7e7-ec72a34d4a44")
-	)
-	(wire
-		(pts
-			(xy 238.76 308.61) (xy 238.76 306.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1457103c-18a4-4c07-a4c6-8da751ec9065")
 	)
 	(wire
 		(pts
@@ -5399,7 +5399,7 @@
 	)
 	(wire
 		(pts
-			(xy 461.01 107.95) (xy 473.71 107.95)
+			(xy 461.01 110.49) (xy 473.71 110.49)
 		)
 		(stroke
 			(width 0)
@@ -5419,7 +5419,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 97.79) (xy 236.22 100.33)
+			(xy 238.76 97.79) (xy 238.76 100.33)
 		)
 		(stroke
 			(width 0)
@@ -5489,7 +5489,7 @@
 	)
 	(wire
 		(pts
-			(xy 501.65 161.29) (xy 501.65 107.95)
+			(xy 501.65 161.29) (xy 501.65 110.49)
 		)
 		(stroke
 			(width 0)
@@ -5666,16 +5666,6 @@
 			(type default)
 		)
 		(uuid "2bf3c491-e721-4972-b337-335d0f4c478a")
-	)
-	(wire
-		(pts
-			(xy 236.22 306.07) (xy 236.22 308.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d669e49-d10d-48e2-9506-7f5d8526b6b6")
 	)
 	(wire
 		(pts
@@ -6149,16 +6139,6 @@
 	)
 	(wire
 		(pts
-			(xy 478.79 110.49) (xy 478.79 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4366e096-b68a-476e-b394-92ba9b9dd46c")
-	)
-	(wire
-		(pts
 			(xy 85.09 167.64) (xy 82.55 167.64)
 		)
 		(stroke
@@ -6246,16 +6226,6 @@
 			(type default)
 		)
 		(uuid "482223be-fb0c-40e2-8c48-764fb5cd5c94")
-	)
-	(wire
-		(pts
-			(xy 476.25 97.79) (xy 476.25 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "485bbe98-f43a-4dd0-a6a1-acff8f36fbf7")
 	)
 	(wire
 		(pts
@@ -6499,6 +6469,16 @@
 	)
 	(wire
 		(pts
+			(xy 476.25 110.49) (xy 501.65 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "508b7916-720e-40fd-be32-01c335b4a365")
+	)
+	(wire
+		(pts
 			(xy 236.22 330.2) (xy 209.55 330.2)
 		)
 		(stroke
@@ -6566,16 +6546,6 @@
 			(type default)
 		)
 		(uuid "532bee49-74e8-4481-b190-4cf63e96e75a")
-	)
-	(wire
-		(pts
-			(xy 238.76 110.49) (xy 238.76 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "53367dc4-ec9a-467f-9c3b-65d630714da1")
 	)
 	(wire
 		(pts
@@ -6749,6 +6719,16 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 308.61) (xy 236.22 311.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58234876-ae30-4cb0-9d5a-3e71da1e5466")
+	)
+	(wire
+		(pts
 			(xy 81.28 157.48) (xy 85.09 157.48)
 		)
 		(stroke
@@ -6919,7 +6899,7 @@
 	)
 	(wire
 		(pts
-			(xy 473.71 107.95) (xy 473.71 110.49)
+			(xy 473.71 110.49) (xy 473.71 113.03)
 		)
 		(stroke
 			(width 0)
@@ -6929,7 +6909,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 306.07) (xy 233.68 306.07)
+			(xy 220.98 308.61) (xy 233.68 308.61)
 		)
 		(stroke
 			(width 0)
@@ -7119,7 +7099,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 359.41) (xy 261.62 306.07)
+			(xy 261.62 359.41) (xy 261.62 308.61)
 		)
 		(stroke
 			(width 0)
@@ -7139,7 +7119,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 306.07) (xy 220.98 308.61)
+			(xy 220.98 308.61) (xy 220.98 311.15)
 		)
 		(stroke
 			(width 0)
@@ -7319,6 +7299,16 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 308.61) (xy 261.62 308.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67928999-26b8-4ae7-aaac-561614a49633")
+	)
+	(wire
+		(pts
 			(xy 127 129.54) (xy 129.54 129.54)
 		)
 		(stroke
@@ -7456,6 +7446,16 @@
 			(type default)
 		)
 		(uuid "6e67fc0c-f30b-4645-9347-d1c10e8af0f1")
+	)
+	(wire
+		(pts
+			(xy 476.25 110.49) (xy 476.25 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ee3dd9e-243d-4afd-a4f1-7e10d94b0312")
 	)
 	(wire
 		(pts
@@ -7769,6 +7769,16 @@
 	)
 	(wire
 		(pts
+			(xy 478.79 100.33) (xy 478.79 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7885fff4-4208-40b1-85ea-e6c4d645d788")
+	)
+	(wire
+		(pts
 			(xy 415.29 132.08) (xy 415.29 97.79)
 		)
 		(stroke
@@ -7956,6 +7966,16 @@
 			(type default)
 		)
 		(uuid "7f5a952d-0323-4042-bdb3-0a86ee2b7963")
+	)
+	(wire
+		(pts
+			(xy 478.79 97.79) (xy 472.44 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "805c699c-b0a9-474e-90c2-5246abc25304")
 	)
 	(wire
 		(pts
@@ -8579,7 +8599,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 107.95) (xy 233.68 107.95)
+			(xy 220.98 110.49) (xy 233.68 110.49)
 		)
 		(stroke
 			(width 0)
@@ -8619,7 +8639,7 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 306.07) (xy 233.68 308.61)
+			(xy 233.68 308.61) (xy 233.68 311.15)
 		)
 		(stroke
 			(width 0)
@@ -8779,7 +8799,7 @@
 	)
 	(wire
 		(pts
-			(xy 461.01 107.95) (xy 461.01 110.49)
+			(xy 461.01 110.49) (xy 461.01 113.03)
 		)
 		(stroke
 			(width 0)
@@ -8819,7 +8839,7 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 107.95) (xy 233.68 110.49)
+			(xy 233.68 110.49) (xy 233.68 113.03)
 		)
 		(stroke
 			(width 0)
@@ -8909,7 +8929,7 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 107.95) (xy 261.62 161.29)
+			(xy 261.62 110.49) (xy 261.62 161.29)
 		)
 		(stroke
 			(width 0)
@@ -9099,7 +9119,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 295.91) (xy 236.22 298.45)
+			(xy 238.76 295.91) (xy 238.76 298.45)
 		)
 		(stroke
 			(width 0)
@@ -9216,16 +9236,6 @@
 			(type default)
 		)
 		(uuid "a8993aa2-629a-48f6-b0ea-47efdeb8d634")
-	)
-	(wire
-		(pts
-			(xy 236.22 107.95) (xy 236.22 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a8b5dc6c-5999-429a-9142-2af1e5282994")
 	)
 	(wire
 		(pts
@@ -9416,16 +9426,6 @@
 			(type default)
 		)
 		(uuid "ad652e5e-0edf-48fd-848e-6ffb87d68b3e")
-	)
-	(wire
-		(pts
-			(xy 476.25 107.95) (xy 476.25 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ad72b3a1-53e4-4f54-bfef-8ac4182f8856")
 	)
 	(wire
 		(pts
@@ -9749,6 +9749,16 @@
 	)
 	(wire
 		(pts
+			(xy 478.79 107.95) (xy 478.79 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b832cddf-330c-48bd-8d26-ec70760d04df")
+	)
+	(wire
+		(pts
 			(xy 394.97 346.71) (xy 405.13 346.71)
 		)
 		(stroke
@@ -9969,7 +9979,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 107.95) (xy 220.98 110.49)
+			(xy 220.98 110.49) (xy 220.98 113.03)
 		)
 		(stroke
 			(width 0)
@@ -10126,6 +10136,16 @@
 			(type default)
 		)
 		(uuid "c6e5fde6-8ce9-4c20-863b-2fb932185a8e")
+	)
+	(wire
+		(pts
+			(xy 236.22 110.49) (xy 236.22 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c725d86e-d2ec-46c0-a54f-f1a43b1a36d9")
 	)
 	(wire
 		(pts
@@ -10349,16 +10369,6 @@
 	)
 	(wire
 		(pts
-			(xy 472.44 97.79) (xy 476.25 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cef489ac-ff2b-4746-b1cd-6a0aa7e47985")
-	)
-	(wire
-		(pts
 			(xy 427.99 163.83) (xy 430.53 163.83)
 		)
 		(stroke
@@ -10496,16 +10506,6 @@
 			(type default)
 		)
 		(uuid "d1bacae1-367f-40e9-b07c-77bf6bbedf0b")
-	)
-	(wire
-		(pts
-			(xy 238.76 306.07) (xy 261.62 306.07)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d21c1816-c334-4eba-853d-acd7e4dd2a16")
 	)
 	(wire
 		(pts
@@ -11029,6 +11029,16 @@
 	)
 	(wire
 		(pts
+			(xy 236.22 110.49) (xy 261.62 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e46f2409-0eb6-4aaa-8ea5-dde726751513")
+	)
+	(wire
+		(pts
 			(xy 335.28 58.42) (xy 337.82 58.42)
 		)
 		(stroke
@@ -11329,16 +11339,6 @@
 	)
 	(wire
 		(pts
-			(xy 478.79 107.95) (xy 501.65 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec6da98b-089b-47a0-a487-ccd92cb55bf5")
-	)
-	(wire
-		(pts
 			(xy 165.1 355.6) (xy 165.1 358.14)
 		)
 		(stroke
@@ -11589,7 +11589,7 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 295.91) (xy 236.22 295.91)
+			(xy 232.41 295.91) (xy 238.76 295.91)
 		)
 		(stroke
 			(width 0)
@@ -11819,7 +11819,7 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 97.79) (xy 236.22 97.79)
+			(xy 232.41 97.79) (xy 238.76 97.79)
 		)
 		(stroke
 			(width 0)
@@ -14860,7 +14860,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 220.98 308.61 0)
+		(at 220.98 311.15 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14871,7 +14871,7 @@
 		(fields_autoplaced yes)
 		(uuid "1706c185-f18b-47ed-a17e-f77d6caae452")
 		(property "Reference" "#PWR013"
-			(at 220.98 314.96 0)
+			(at 220.98 317.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14882,7 +14882,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 220.98 313.69 0)
+			(at 220.98 316.23 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14892,7 +14892,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 220.98 308.61 0)
+			(at 220.98 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14903,7 +14903,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 308.61 0)
+			(at 220.98 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14914,7 +14914,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 220.98 308.61 0)
+			(at 220.98 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18549,7 +18549,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 236.22 302.26 0)
+		(at 238.76 302.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18560,7 +18560,7 @@
 		(fields_autoplaced yes)
 		(uuid "36ec30d1-f665-450b-83dc-5b02e9eb382c")
 		(property "Reference" "C6"
-			(at 240.03 300.9899 0)
+			(at 242.57 300.9899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18571,7 +18571,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 240.03 303.5299 0)
+			(at 242.57 303.5299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18582,7 +18582,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 237.1852 306.07 0)
+			(at 239.7252 306.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18593,7 +18593,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C22367830.html?s_z=n_q_t_capacitor"
-			(at 236.22 302.26 0)
+			(at 238.76 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18604,7 +18604,7 @@
 			)
 		)
 		(property "Description" "10uF 50V X5R capacitor LCSC:C22367830"
-			(at 236.22 302.26 0)
+			(at 238.76 302.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19318,7 +19318,7 @@
 				)
 			)
 		)
-		(property "Description" "1nF 50V X7R capacitor LCSC:C5137583"
+		(property "Description" "20pF 50V NP0 capacitor LCSC:C5137583"
 			(at 111.76 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -20623,7 +20623,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 220.98 110.49 0)
+		(at 220.98 113.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20634,7 +20634,7 @@
 		(fields_autoplaced yes)
 		(uuid "468f5e18-0564-441b-a6bc-39f1052a764c")
 		(property "Reference" "#PWR012"
-			(at 220.98 116.84 0)
+			(at 220.98 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20645,7 +20645,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 220.98 115.57 0)
+			(at 220.98 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20655,7 +20655,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 220.98 110.49 0)
+			(at 220.98 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20666,7 +20666,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 110.49 0)
+			(at 220.98 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20677,7 +20677,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 220.98 110.49 0)
+			(at 220.98 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21431,7 +21431,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C190967.html?s_z=n_q_t_capacitor"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C233109.html"
 			(at 317.5 367.03 0)
 			(hide yes)
 			(show_name no)
@@ -21442,7 +21442,7 @@
 				)
 			)
 		)
-		(property "Description" "100uF 50V LCSC:C190967"
+		(property "Description" "100uF 63V LCSC:C233109"
 			(at 317.5 367.03 0)
 			(hide yes)
 			(show_name no)
@@ -22229,7 +22229,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 476.25 115.57 270)
+		(at 476.25 118.11 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22239,7 +22239,7 @@
 		(dnp no)
 		(uuid "55045e2a-47ca-4613-ac9d-eec61dad728e")
 		(property "Reference" "J15"
-			(at 475.742 124.714 0)
+			(at 475.742 128.016 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22249,7 +22249,7 @@
 			)
 		)
 		(property "Value" "Dual_conn_jumper"
-			(at 477.774 125.222 0)
+			(at 477.774 128.524 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22259,7 +22259,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 476.25 115.57 0)
+			(at 476.25 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22270,7 +22270,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 476.25 115.57 0)
+			(at 476.25 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22281,7 +22281,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 476.25 115.57 0)
+			(at 476.25 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23298,7 +23298,7 @@
 				)
 			)
 		)
-		(property "Description" "1nF 50V X7R capacitor LCSC:C5137583"
+		(property "Description" "20pF 50V NP0 capacitor LCSC:C5137583"
 			(at 111.76 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -26923,7 +26923,7 @@
 		(dnp no)
 		(uuid "79b7fe30-69d4-446a-862b-e544693ed36a")
 		(property "Reference" "R96"
-			(at 468.63 104.14 90)
+			(at 468.63 106.68 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26933,7 +26933,7 @@
 			)
 		)
 		(property "Value" "22"
-			(at 468.63 101.6 90)
+			(at 468.63 104.14 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29965,7 +29965,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 236.22 104.14 0)
+		(at 238.76 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -29976,7 +29976,7 @@
 		(fields_autoplaced yes)
 		(uuid "95402b09-b85d-4e69-90d9-9a67869be3e8")
 		(property "Reference" "C5"
-			(at 240.03 102.8699 0)
+			(at 242.57 102.8699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29987,7 +29987,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 240.03 105.4099 0)
+			(at 242.57 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -29998,7 +29998,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 237.1852 107.95 0)
+			(at 239.7252 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30009,7 +30009,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C22367830.html?s_z=n_q_t_capacitor"
-			(at 236.22 104.14 0)
+			(at 238.76 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30020,7 +30020,7 @@
 			)
 		)
 		(property "Description" "10uF 50V X5R capacitor LCSC:C22367830"
-			(at 236.22 104.14 0)
+			(at 238.76 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30125,7 +30125,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 461.01 110.49 0)
+		(at 461.01 113.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30136,7 +30136,7 @@
 		(fields_autoplaced yes)
 		(uuid "966e1a84-fea4-4cb9-b3e6-b9fe5493cbd4")
 		(property "Reference" "#PWR056"
-			(at 461.01 116.84 0)
+			(at 461.01 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30147,7 +30147,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 461.01 115.57 0)
+			(at 461.01 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30157,7 +30157,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 461.01 110.49 0)
+			(at 461.01 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30168,7 +30168,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 461.01 110.49 0)
+			(at 461.01 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30179,7 +30179,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 461.01 110.49 0)
+			(at 461.01 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30534,7 +30534,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 476.25 104.14 0)
+		(at 478.79 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30545,7 +30545,7 @@
 		(fields_autoplaced yes)
 		(uuid "9a45cf40-25f2-4360-8239-ec80f8b9b6a2")
 		(property "Reference" "C32"
-			(at 480.06 102.8699 0)
+			(at 482.6 102.8699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30556,7 +30556,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 480.06 105.4099 0)
+			(at 482.6 105.4099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -30567,7 +30567,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
-			(at 477.2152 107.95 0)
+			(at 479.7552 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30578,7 +30578,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C22367830.html?s_z=n_q_t_capacitor"
-			(at 476.25 104.14 0)
+			(at 478.79 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -30589,7 +30589,7 @@
 			)
 		)
 		(property "Description" "10uF 50V X5R capacitor LCSC:C22367830"
-			(at 476.25 104.14 0)
+			(at 478.79 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31077,7 +31077,7 @@
 				)
 			)
 		)
-		(property "Description" "1nF 50V X7R capacitor LCSC:C5137583"
+		(property "Description" "20pF 50V NP0 capacitor LCSC:C5137583"
 			(at 351.79 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -34369,7 +34369,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 236.22 313.69 270)
+		(at 236.22 316.23 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -34379,7 +34379,7 @@
 		(dnp no)
 		(uuid "c5a19586-0b19-4cd2-b290-42d4a1d6d676")
 		(property "Reference" "J2"
-			(at 235.712 322.834 0)
+			(at 235.712 325.374 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34389,7 +34389,7 @@
 			)
 		)
 		(property "Value" "Dual_conn_jumper"
-			(at 237.744 323.342 0)
+			(at 237.744 325.882 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34399,7 +34399,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 236.22 313.69 0)
+			(at 236.22 316.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34410,7 +34410,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 313.69 0)
+			(at 236.22 316.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34421,7 +34421,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 236.22 313.69 0)
+			(at 236.22 316.23 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38210,7 +38210,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 236.22 115.57 270)
+		(at 236.22 118.11 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -38220,7 +38220,7 @@
 		(dnp no)
 		(uuid "f23c6620-e71a-4421-88e4-691001ceac18")
 		(property "Reference" "J1"
-			(at 235.712 124.714 0)
+			(at 235.712 127.254 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38230,7 +38230,7 @@
 			)
 		)
 		(property "Value" "Dual_conn_jumper"
-			(at 237.744 125.222 0)
+			(at 237.744 127.762 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -38240,7 +38240,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
-			(at 236.22 115.57 0)
+			(at 236.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38251,7 +38251,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 236.22 115.57 0)
+			(at 236.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38262,7 +38262,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 236.22 115.57 0)
+			(at 236.22 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39675,7 +39675,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C190967.html?s_z=n_q_t_capacitor"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C233109.html"
 			(at 330.2 367.03 0)
 			(hide yes)
 			(show_name no)
@@ -39686,7 +39686,7 @@
 				)
 			)
 		)
-		(property "Description" "100uF 50V LCSC:C190967"
+		(property "Description" "100uF 63V LCSC:C233109"
 			(at 330.2 367.03 0)
 			(hide yes)
 			(show_name no)

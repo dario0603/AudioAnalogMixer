@@ -3,7 +3,7 @@
 <p align="left">
   <img src="https://img.shields.io/badge/KiCad-PCB%20Design-314CB0?style=flat&logo=kicad&logoColor=white" alt="KiCad"/>
   <img src="https://img.shields.io/badge/LTspice-Simulation-blue?style=flat" alt="LTspice"/>
-  <img src="https://img.shields.io/badge/Status-Work%20in%20Progress-orange?style=flat" alt="Work in Progress"/>
+  <img src="https://img.shields.io/badge/Status-Ready%20for%20Production-green?style=flat" alt="Ready for Production"/>
   <img src="https://img.shields.io/badge/Testing-Not%20Tested-lightgrey?style=flat" alt="Not Tested"/>
 </p>
 
@@ -18,7 +18,7 @@ The design is divided into two main development areas:
 
 The current design includes microphone/line signal conditioning, a three-band equalizer, level and FX-send circuitry, a clipping indicator, and a four-channel mixer board.
 
-The project is still under development. Circuit design, simulation, and PCB integration are ongoing, and the current files should be considered work in progress rather than a finalized hardware design.
+The design of the three boards is complete and the production files are generated (see [Production](#production)). The hardware has not been built or tested yet.
 
 ## System Architecture
 
@@ -37,6 +37,13 @@ The signal-conditioning section includes:
 The microphone/line preamplifier circuit provides input signal conditioning and amplification for low-level microphone signals and line-level audio sources. It is designed to adapt different input signal levels to the following stages of the mixer, ensuring proper signal amplification and compatibility with the audio processing circuitry.
 
 The diagram shows the XLR path of the single-channel board. The line path uses the same amplifier, with an input attenuation pad, 22 µF coupling capacitors and 47 kΩ bias resistors.
+
+Each input, balanced (differential) or unbalanced, carries one mono signal. A mono jack plug (TS) can be used on any input: the cold line is then tied to ground by the plug.
+
+The gain potentiometer carries the DC offset of the gain stage, so turning it can produce some crackling, mostly at maximum gain. This is expected and does not affect the signal once the knob stops.
+
+> [!WARNING]
+> The +48 V phantom supply is not generated on the boards: it must be supplied externally and kept at 48 V. The +48 V reservoir capacitor (C1) is rated 63 V and the phantom coupling capacitors (C6–C8) 100 V; keep the phantom supply at 48 V.
 
 ![Microphone and line amplifier](img/mic-line-amplifier.png)
 
@@ -64,7 +71,10 @@ The comparator circuit is simulated separately so that its threshold and hold ti
 
 ### 5. Power Supply Rail Splitter
 
-All three boards include the same rail splitter. When a board is powered from a single supply, a 47 kΩ / 47 kΩ divider sets the reference at half the supply voltage. An LM321 op-amp compares the virtual ground with this reference and drives Q11 (BCX56) and Q12 (BCX53) as complementary emitter followers. Feedback is taken from the virtual ground itself, so it stays at mid-supply regardless of the load imbalance. With a dual supply, the `DualSupply` jumper ties the virtual ground to the power ground.
+All three boards include the same rail splitter. When a board is powered from a single supply, a 47 kΩ / 47 kΩ divider sets the reference at half the supply voltage. An LM321 op-amp compares the virtual ground with this reference and drives Q11 (BCX56) and Q12 (BCX53) as complementary emitter followers. Feedback is taken from the virtual ground itself, so it stays at mid-supply regardless of the load imbalance. The splitter is enabled by the `SingleSupply` jumper: close it when the system runs from a single supply, so that the splitter turns it into a dual (±) supply. With a dual supply, leave it open.
+
+> [!WARNING]
+> All boards share the same ground. With a single supply, close the `SingleSupply` jumper on **one board only** (normally the four-channel mixer) and leave it open on every other board. If two or more splitters are enabled together, each one tries to hold the ground at its own mid-point, and the output transistors drive current against each other and overheat. With a dual supply, every `SingleSupply` jumper must be open.
 
 | Board | Op-amp | Divider | Jumper |
 |---|:---:|:---:|:---:|
@@ -168,7 +178,7 @@ A 300-run Monte Carlo analysis with 1% resistors evaluates the gain spread of bo
 
 **Output Short-Circuit Test**
 
-With a 1 Ω load and the outputs driven into saturation, the output current is limited to about 220 mA peak. The base current that the 4.7 kΩ bias resistors can supply (about 3 mA) limits the drive. The current does not rise in proportion because the transistor gain drops at high collector current. The current flows through the BCX56 on the positive half-wave and the BCX53 on the negative one. At rest, each bias resistor dissipates about 45 mW, within the 100 mW rating of the 0603 package.
+With a 1 Ω load and the outputs driven into saturation, the output current is limited to about 220 mA peak. The base current that the 4.7 kΩ bias resistors can supply (about 3 mA) limits the drive. The current does not rise in proportion because the transistor gain drops at high collector current. The current flows through the BCX56 on the positive half-wave and the BCX53 on the negative one. At rest, each bias resistor dissipates about 45 mW, within the 100 mW rating of the 0603 package. A peak output current of about 220 mA is the design limit, and it is enough for line-level loads and headphones.
 
 ![Mixer output short circuit (Rload 1 ohm)](AudioMixer%20-%20LTSpice/4ChannelMixer/results/img/Mixer%20output%20short%20circuit%20%28Rload%201%20ohm%29.png)
 
@@ -216,7 +226,52 @@ The `SignalConditioning - TwoChannels - R-L-Line` project contains a two-channel
 
 Its schematic is organized around the same functional blocks as the single-channel version, adapted for a stereo input configuration.
 
+Each 3.5 mm input is a balanced mono input (tip = hot, ring = cold), one for the right channel and one for the left channel. To connect a stereo source such as a phone, use a splitter cable from one stereo jack (TRS, L/R) to two mono jacks (TS): the L plug goes to the left input and the R plug to the right input. Plugging a stereo cable directly into one input would give the difference L − R.
+
 ![Dual-channel Left-Right channel signal-conditioning PCB](img/SignalConditioning%20-%20TwoChannels%20-%20LeftRight%20PCB.png)
+
+## Production
+
+Each board folder contains a `production/` folder with the files for PCB manufacturing and SMT assembly (JLCPCB format):
+
+| File | Content |
+|---|---|
+| `<board>.zip` | Gerber files (copper, solder mask, paste, silkscreen, board outline) and Excellon drill files (PTH and NPTH separate) |
+| `bom.csv` | Bill of materials grouped by value and footprint, with the LCSC part number |
+| `positions.csv` | Component placement (centre X/Y, rotation, top/bottom layer) |
+| `designators.csv` | Designator list |
+| `netlist.ipc` | IPC-D-356 netlist for the electrical test |
+
+| Board | Size | Layers | Thickness |
+|---|:---:|:---:|:---:|
+| Four-channel mixer | 100 × 100 mm | 2 | 1.6 mm |
+| Single-channel mic/line | 100 × 41 mm | 2 | 1.6 mm |
+| Two-channel line | 100 × 41 mm | 2 | 1.6 mm |
+
+Design rules: tracks 0.5 mm (signal) and 1 mm (power), vias 0.7/0.3 mm and 1.2/0.6 mm, minimum clearance 0.2 mm. All boards pass ERC and DRC with no errors, and the PCBs match the schematics.
+
+Every component in the BOM has an LCSC part number except the pin headers and the test points, which are generic parts and are fitted by hand.
+
+### Assembly Notes
+
+The jumpers are left open on the boards and are closed by hand after assembly:
+
+| Board | Jumper | Function |
+|---|---|---|
+| Four-channel mixer | `JP1` (SingleSupply) | Enables the rail splitter. Close it only with a single supply, and on one board only (see [Power Supply Rail Splitter](#5-power-supply-rail-splitter)) |
+| Four-channel mixer | `J1`, `J2`, `J15` | Output mode of each jack: `DiffOut` (pins 1–2) for a balanced output, `RingToGND` (pins 2–3) for an unbalanced output |
+| Single-channel mic/line | `JP9` (SingleSupply) | Rail splitter, as above (normally open) |
+| Single-channel mic/line | `J5` (PH switch) | Enables the +48 V phantom supply on the XLR input |
+| Single- and two-channel | `JP1`–`JP8` (Phase) | Input polarity. Bridge `JP1`+`JP4` and `JP5`+`JP8` for normal polarity (Phase_0), or `JP2`+`JP3` and `JP6`+`JP7` to invert it. Without one pair bridged per input there is no signal |
+| Two-channel line | `JP9` (SingleSupply) | Rail splitter, as above (normally open) |
+
+### First Power-Up
+
+1. Before fitting any jumper, check that there is no short circuit between VCC, VSS and GND.
+2. Power the boards one at a time with a current-limited supply and check the current draw.
+3. With a single supply, close only the `SingleSupply` jumper of the mixer and check that the virtual ground sits at half the supply voltage. Check it with an oscilloscope for oscillation.
+4. Check that the DC level at the op-amp outputs is close to 0 V.
+5. Connect the +48 V phantom supply only after the audio path has been checked, and keep it at 48 V.
 
 ## Repository Structure
 
@@ -249,13 +304,16 @@ Its schematic is organized around the same functional blocks as the single-chann
 ├── AudioMixer - ModularBoards/
 │   ├── spec.txt
 │   ├── 4ChannelMixerBoard/
-│   │   └── Mixer_circuit.kicad_pro / .kicad_sch / .kicad_pcb
+│   │   ├── Mixer_circuit.kicad_pro / .kicad_sch / .kicad_pcb
+│   │   └── production/          # Gerber/drill zip, BOM, positions, IPC netlist
 │   ├── SignalConditioning - OneChannel - Mic-Line/
 │   │   ├── AudioMixer.kicad_pro / .kicad_sch / .kicad_pcb
-│   │   └── Mic-Line_preamp, 3_band_equalizer, Level_and_FXSend, Power_supply (.kicad_sch)
+│   │   ├── Mic-Line_preamp, 3_band_equalizer, Level_and_FXSend, Power_supply (.kicad_sch)
+│   │   └── production/
 │   └── SignalConditioning - TwoChannels - R-L-Line/
 │       ├── AudioMixer.kicad_pro / .kicad_sch / .kicad_pcb
-│       └── Mic-Line_preamp, 3_band_equalizer, Level_and_FXSend, Power_supply (.kicad_sch)
+│       ├── Mic-Line_preamp, 3_band_equalizer, Level_and_FXSend, Power_supply (.kicad_sch)
+│       └── production/
 │
 └── img/                         # circuit diagrams and PCB renders
 ```

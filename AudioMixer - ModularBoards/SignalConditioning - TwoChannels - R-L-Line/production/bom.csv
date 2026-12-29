@@ -1,0 +1,35 @@
+﻿Designator,Footprint,Quantity,Value,LCSC Part #
+"C1, C2, C3",CP_Radial_D8.0mm_P3.50mm,3,100u,C233109
+"C4, C5, C10, C11, C12, C13, C22, C23, C24, C25, C27, C28, C29, C30, C36, C37, C38, C39, C40, C41, C42, C43, C44, C45",C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,24,10u,C22367830
+"C6, C7, C8, C9, C16, C17",C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,6,22u,C338080
+"C14, C15",C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,2,1n,C1588
+"C18, C31",C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,2,4n7,C106218
+"C19, C32",C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,2,40n,C967576
+"C20, C33",C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,2,5n,C36911423
+"C21, C34",C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,2,51n,C5360806
+"C26, C35",C_0603_1608Metric_Pad1.08x0.95mm_HandSolder,2,20p,C5137583
+"D1, D2, D3",LED_D3.0mm,3,LED,C7361592
+"D4, D5, D6, D7, D8, D9, D10, D11",D_SMA,8,1SMA4742A,C173481
+"J1, J3",PinHeader_1x02_P2.54mm_Vertical,2,48V_Phantom_Supply,
+"J2, J4",PinHeader_1x03_P2.54mm_Vertical,2,Dual_Power_Supply,
+J5,Jack_3.5mm_PJ320E_Horizontal,1,Right_in,C2939183
+J6,Jack_3.5mm_PJ320E_Horizontal,1,Left_in,C2939183
+J7,PinHeader_1x03_P2.54mm_Vertical,1,Audio_connector,
+J8,PinHeader_1x03_P2.54mm_Vertical,1,FX_connector,
+Q11,SOT-89-3,1,BCX56,C100026
+Q12,SOT-89-3,1,BCX53,C47787
+"R1, R2",R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,2,2.2k,C3000590
+R3,R_1210_3225Metric_Pad1.30x2.65mm_HandSolder,1,6.8k,C5159742
+"R4, R5, R31, R32, R33, R41, R42, R43, R52, R53, R58, R59",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,12,100,C2906981
+"R6, R7, R8, R9, R62, R63",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,6,47k,C2907042
+"R10, R11, R12, R13",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,4,220,C22962
+"R14, R15, R20, R21, R22, R23",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,6,20k,C105575
+"R16, R17, R18, R19, R24, R25, R26, R27, R28, R29, R30, R34, R35, R36, R37, R38, R39, R40, R44, R45, R46, R47",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,22,10k,C98220
+"R48, R49",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,2,1k,C22548
+"R50, R51, R56, R57",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,4,2k2,C114662
+"R54, R55",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,2,3k3,C2907023
+"R60, R61",R_0603_1608Metric_Pad0.98x0.95mm_HandSolder,2,0,C95177
+"RV1, RV2, RV3, RV4, RV5, RV6",Potentiometer_Alps_RK097_Dual_Horizontal,6,10k,C444934
+"TP1, TP2",TestPoint_Pad_D1.0mm,2,Tone,
+"U1, U2, U3, U4, U5, U6, U7, U8, U9",SOIC-8_3.9x4.9mm_P1.27mm,9,NE5532,C22462564
+U10,SOT-23-5,1,LM321,C457686

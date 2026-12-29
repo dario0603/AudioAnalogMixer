@@ -1,6 +1,6 @@
 LTspice 24.1.8 for Windows
 Circuit: C:\Users\posta\Desktop\KiCad files\AudioAnalogMixer\AudioMixer - LTSpice\4ChannelMixer\4ChannelMixer.net
-Start Time: Mon Dec 28 01:18:43 2026
+Start Time: Mon Dec 28 02:10:04 2026
 Options: noopiter gminsteps=0
 solver = Normal
 Maximum thread count: 12
@@ -17,7 +17,7 @@ Source Step = 63.6364%
 Source Step = 93.9394%
 Source stepping succeeded in finding the operating point.
 
-Total elapsed time: 0.308 seconds.
+Total elapsed time: 0.562 seconds.
 
 Files loaded:
 C:\Users\posta\Desktop\KiCad files\AudioAnalogMixer\AudioMixer - LTSpice\4ChannelMixer\4ChannelMixer.net
